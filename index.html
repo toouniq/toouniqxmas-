@@ -1525,6 +1525,7 @@ details.gp .qrframe{display:inline-block}
         <p class="pay-sub">Total including shipping</p>
         <a class="btn gpay-btn" id="gpayBtn" href="#">Pay with Google Pay</a>
         <div class="payapps" id="otherApps"></div>
+        <p class="note inapp-note" id="inappNote" hidden>Opened from Instagram or Facebook? If a payment app does not open, tap ⋯ at the top → <b>Open in browser</b>, or copy the UPI ID below. You can also choose “Pay after you confirm”.</p>
         <details class="gp" id="gpDetails">
           <summary>Scan QR or pay to UPI ID</summary>
           <div class="gp-body">
@@ -2382,6 +2383,8 @@ function mountRzp(amt) {
   sc.src = 'https://checkout.razorpay.com/v1/payment-button.js'; sc.async = true;
   sc.setAttribute('data-payment_button_id', id);
   sc.setAttribute('data-prefill.amount.' + (CONFIG.razorpayAmountField || 'order_total'), String(amt));
+  const fail = () => { if (rzpAmount === amt && !box.querySelector('button, iframe, .razorpay-payment-button')) box.innerHTML = '<p class="rzp-tip">The Razorpay button could not load right now. Pay by UPI above, or choose “Pay after you confirm” and send your order.</p>'; };
+  sc.onerror = fail; setTimeout(fail, 10000);
   f.appendChild(sc); box.appendChild(f);
 }
 document.addEventListener('click', e => { if (e.target.closest('#rzpBtn')) { const r = document.querySelector('input[name="paywhen"][value="rzp"]'); if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } gaTrack('razorpay_open', { value: rzpAmount }); } }, true);
@@ -2429,6 +2432,8 @@ const PAYAPPS = [
   { name: 'Any UPI app', scheme: 'upi://pay', color: '#1f6b53' }
 ];
 const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+const INAPP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent);
+{ const n = document.getElementById('inappNote'); if (n) n.hidden = !INAPP; }
 function payLinks(amt) {
   const q = upiLink(amt).split('?')[1];
   const g = $('#gpayBtn'); if (g) g.href = (IOS ? 'gpay://upi/pay?' : 'tez://upi/pay?') + q;
@@ -2530,6 +2535,16 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.cla
 $('#waNumber').textContent = CONFIG.whatsappDisplay;
 $('#upiShow').textContent = CONFIG.upiId;
 $$('.upi-text').forEach(e => e.textContent = CONFIG.upiId);
+/* payment safety: if no valid UPI ID is set, hide the UPI buttons and QR so nobody pays to a blank ID.
+   WhatsApp ordering ("Pay after you confirm") keeps working either way. */
+const HAS_UPI = /^[\w.\-]{2,}@[a-z][\w.\-]*$/i.test(String(CONFIG.upiId || '').trim());
+if (!HAS_UPI) {
+  ['#gpayBtn', '#otherApps', '#gpDetails', '#inappNote', '#order .gtag', '#pay'].forEach(sel => { const el = $(sel); if (el) el.hidden = true; });
+  $$('.paywith').forEach(el => { el.hidden = true; });
+  const now = document.querySelector('input[name="paywhen"][value="now"]'), later = document.querySelector('input[name="paywhen"][value="later"]');
+  if (now) now.closest('label').hidden = true;
+  if (later) { later.checked = true; later.dispatchEvent(new Event('change', { bubbles: true })); }
+}
 $$('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy === 'wa' ? CONFIG.whatsappDisplay : CONFIG.upiId, b)));
 
 /* ---------- hero snow globe ---------- */
