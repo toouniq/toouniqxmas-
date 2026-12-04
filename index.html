@@ -1317,7 +1317,7 @@ details.gp .qrframe{display:inline-block}
   <section class="sec wrap trust" id="trust" aria-labelledby="trustTitle">
     <div class="headrow"><div><h2 id="trustTitle">Shop with confidence</h2><p class="sub">A real family shop in Sangli, packing every order by hand.</p></div></div>
     <div class="trust-grid">
-      <article class="tcard"><h3>Who we are</h3><p><b>Aarna Creations</b> (online as Toouniq Christmas Market), run by <b>Mithun Shah &amp; Rashmi Shah</b>.</p><p>529, Mali Galli, Opposite Sangli Urban Bank, Sangli, Maharashtra.</p><p>WhatsApp / call: <a href="tel:+919096810210">90968 10210</a> · <a href="tel:+919850666440">98506 66440</a></p><p class="gst" id="gstLine" hidden>GSTIN: <b id="gstNo"></b></p><p><a href="https://maps.app.goo.gl/FKpYqjHd3P21dk3g6" target="_blank" rel="noopener">See our store on Google Maps</a> · <a href="https://www.instagram.com/toouniq/" target="_blank" rel="noopener">@toouniq on Instagram</a></p></article>
+      <article class="tcard"><h3>Who we are</h3><p><b>Aarna Creations</b> (online as Toouniq Christmas Market), run by <b>Mithun Shah &amp; Rashmi Shah</b>.</p><p>529, Mali Galli, Opposite Sangli Urban Bank, Sangli, Maharashtra.</p><p>WhatsApp / call: <a href="tel:+919096810210">90968 10210</a> · <a href="tel:+919850666440">98506 66440</a></p><p><a href="https://maps.app.goo.gl/FKpYqjHd3P21dk3g6" target="_blank" rel="noopener">See our store on Google Maps</a> · <a href="https://www.instagram.com/toouniq/" target="_blank" rel="noopener">@toouniq on Instagram</a></p></article>
       <article class="tcard"><h3>Returns &amp; refunds</h3><p><b>Broken in transit?</b> Send us an unboxing video on WhatsApp within 48 hours of delivery and we&rsquo;ll send a <b>free replacement</b>, or a full refund if that piece is sold out.</p><p><b>Wrong item?</b> We&rsquo;ll exchange it free.</p><p>Many pieces are handmade, so small differences in colour or finish are normal. For anything else, message us on WhatsApp and we&rsquo;ll sort it out.</p></article>
       <article class="tcard"><h3>Safe payment</h3><p>Pay by <b>UPI</b> (Google Pay, PhonePe, Paytm) or by <b>card, UPI or net banking through Razorpay</b>.</p><p>Not sure? Choose <b>&ldquo;Pay after you confirm&rdquo;</b>: send your order first, we confirm stock and delivery on WhatsApp, then you pay.</p></article>
       <article class="tcard"><h3>Delivery</h3><p>Packed and dispatched in <b>1&ndash;2 working days</b>. Usually 2&ndash;4 days in Maharashtra, 4&ndash;7 days in other states.</p><p>Shipping is &#8377;120/kg in Maharashtra and &#8377;150/kg in other states. You see the exact amount before you order.</p><p>Order by <b>15 December</b> (Maharashtra: 18 December) for delivery before Christmas.</p></article>
@@ -1381,7 +1381,6 @@ details.gp .qrframe{display:inline-block}
           <div class="payapps"></div>
       </div>
     </div>
-    <div class="setup" id="setupNote" hidden>Shop owner: this page still shows sample details. Open the page file and set your WhatsApp number and UPI ID in the <code>CONFIG</code> block at the top of the script. This note disappears once both are set.</div>
   </section>
 
   <section class="wrap visit" id="store" aria-label="Our store and Instagram">
@@ -1775,7 +1774,6 @@ const viewed = new Set();
 function trackView(p, v) { if (!p || viewed.has(p.id)) return; viewed.add(p.id); gaTrack('view_item', { currency: 'INR', value: (v && v.price) || p.price, items: [gaItem(p, v)] }); }
 const gaItem = (p, v, q = 1) => ({ item_id: p.id, item_name: p.name + (v ? ' (' + v.name + ')' : ''), item_category: MATLABEL ? (MATLABEL[p.mat] || p.mat) : p.mat, price: (v && v.price) || p.price, quantity: q });
 
-const placeholder = /X/i.test(CONFIG.whatsapp) || CONFIG.upiId.startsWith('yourname');
 
 /* ---------- cute illustrations ---------- */
 const INK = '#3b2230', SKIN = '#ffdcc8', GOLD = '#ffc857', BLUSH = '#ff8fa3';
@@ -2533,7 +2531,6 @@ $('#waNumber').textContent = CONFIG.whatsappDisplay;
 $('#upiShow').textContent = CONFIG.upiId;
 $$('.upi-text').forEach(e => e.textContent = CONFIG.upiId);
 $$('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy === 'wa' ? CONFIG.whatsappDisplay : CONFIG.upiId, b)));
-$('#setupNote').hidden = !placeholder;
 
 /* ---------- hero snow globe ---------- */
 $('#gsTree').innerHTML = svg('tree', ['#3f9a6f', '#ffc857', '#e8506a'], 'g1');
@@ -2853,7 +2850,7 @@ if (SALE_ON) {
 }
 
 /* ---------- trust: GST + real customer photos ---------- */
-if (CONFIG.gstin) { $('#gstNo').textContent = CONFIG.gstin; $('#gstLine').hidden = false; }
+if (CONFIG.gstin) { const g = document.createElement('p'); g.className = 'gst'; g.textContent = 'GSTIN: ' + CONFIG.gstin; const tc = $('#trust .tcard'); if (tc) tc.appendChild(g); }
 // Add real customer photos here: { img: '<photo file in the img folder>', text: 'their words', name: 'first name, city' }
 const REVIEWS = [];
 if (REVIEWS.length) { $('#reviews').hidden = false; $('#revGrid').innerHTML = REVIEWS.map(r => `<figure class="rev"><img src="${r.img}" alt="Photo from ${r.name}" loading="lazy"><figcaption>${r.text ? `“${r.text}”` : ''}<b>${r.name}</b></figcaption></figure>`).join(''); }
