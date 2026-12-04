@@ -40,3 +40,7 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{fo
 .foot{background:var(--ink);color:#fdeee9;padding:30px 0 90px;font-size:.95rem}.foot a{color:inherit;font-weight:800}
 .fab{position:fixed;right:16px;bottom:16px;background:#25d366;color:#08331a;font-weight:800;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px #0003}
 :focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+
+/* aligned prices */
+.pi h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;line-height:1.25}
+.pi .price{margin:2px 0 4px}
