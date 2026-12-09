@@ -941,11 +941,70 @@ details.gp .qrframe{display:inline-block}
 .hoot .wa-line{max-width:420px}
 @media (max-width:820px){.hoot-card{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.hoot-photo{width:min(88%,330px)}}
 
-/* ===== conversion: tighter phone layout ===== */
+.fab .lbl-short{display:none!important}
+/* ===== simple phone layout (≤760px): short top, products first, one bottom bar ===== */
 @media (max-width:760px){
-  .hero .eyebrow,.hero .count,.hero .count-label{display:none!important}
-  .fab{padding:15px;gap:0}.fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.fab svg{width:26px;height:26px}
-  .santa-btn{width:52px;height:52px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  /* top: no ticker, no sound/snow buttons, one-line deadline */
+  .marquee,#soundBtn,#snowBtn{display:none!important}
+  .xbar{padding-block:7px}.xbar-in{gap:4px}.xb-txt{font-size:.88rem;line-height:1.3}.xb-free,.xb-btn{display:none!important}
+  /* hero: photo beside name, price and two buttons */
+  .hero{padding-block:14px 16px!important;min-height:0!important}
+  .hero .tw,.hero .eyebrow,.hero .count,.hero .count-label,.hero .hero-new,.hero .lead,.hero .hero-pay,.hero .hero-proof,.hero .dlv-hero,.hero .gbd,.hero .globe-wrap,.hero .hero-wa,.hero .gb-badge{display:none!important}
+  .hero .wrap{display:grid!important;grid-template-columns:40% minmax(0,1fr)!important;gap:14px!important;align-items:center!important;min-height:0!important}
+  .hero .wrap>div{min-width:0}
+  .hero .gb-photo{order:-1;margin:0!important;width:100%!important;max-width:none!important;transform:none!important}
+  .hero .gb-photo::before,.hero .gb-photo::after{display:none!important}
+  .hero .gb-photo img{border-radius:16px!important;border-width:3px!important;width:100%;aspect-ratio:4/5;object-fit:cover}
+  .hero .gb-photo figcaption{font-size:.62rem!important;padding:3px 8px!important;bottom:-8px!important;white-space:nowrap}
+  .hero .site-h1{font-size:.78rem!important;line-height:1.3!important;margin:0 0 4px!important;opacity:.9}
+  .hero .hero-title{font-size:1.45rem!important;line-height:1.1!important;margin:0 0 6px!important}
+  .hero .hero-title::after{display:none!important}
+  .hero .gb-price{margin:0 0 10px!important;gap:8px!important}.hero .gb-price b{font-size:1.7rem!important}.hero .gb-price span{font-size:.72rem!important}
+  .hero .cta-row{display:grid!important;grid-template-columns:1fr;gap:7px!important;margin:0!important}
+  .hero .cta-row .btn{min-height:42px;padding:9px 12px!important;font-size:.9rem!important;justify-content:center}
+  /* trust strip: 2 x 2, small */
+  .tstrip{padding-block:10px!important}
+  .tstrip-in{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 10px!important}
+  .tstrip-in span{font-size:.72rem!important;line-height:1.3}.tstrip-in span b{display:block;font-size:.78rem}.tstrip-in .tlink{display:none!important}
+  /* fewer sections: products are in the shop with their badges */
+  #snowman-mug,#categories,#hootie,#royal-nutcracker,#secret-santa-kids,#easy,#mini-buddies,.buddy,.santa-btn,.santa-tip,#order .gtag,#order .sleigh,#order .calc,#order .calc-out{display:none!important}
+  /* shop: one row of shelves + search/sort; no material/collection rows */
+  #shop .headrow .sub,#matChips,#colChips,#shop .viewtog,#favOnly,#grid .gdesc,#grid .card.is-out{display:none!important}
+  #shop h2{font-size:1.5rem}
+  #shop .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  #shop .result-count{margin-block:6px}
+  #grid .gh{margin-block:18px 8px}#grid .gh h3{font-size:1.2rem}
+  /* hero title: no wavy underline through the words */
+  .hero .hero-title em{text-decoration:none!important}
+  .hero{padding-bottom:6px!important}
+  /* quick picks: just the title */
+  .qtile small{display:none!important}.qtile{min-height:0!important;padding:8px!important}.qtile b{font-size:.92rem}
+  /* bestsellers: two small cards per screen */
+  .feat{padding-block:18px 0!important}.feat-head p,.feat-head .arrows,#bestsellers .dots{display:none!important}.feat-head h2{font-size:1.4rem}
+  .ftrack{gap:10px!important;padding-bottom:10px!important}
+  .fcard{flex:0 0 44%!important;border-radius:18px!important}
+  .garland{display:none!important}.sec{padding-block:30px 4px}
+  .fcard .fbody{padding:9px 10px 10px!important;gap:5px!important}
+  .fcard h3{font-size:.92rem!important;min-height:2.4em}
+  .fpr b{font-size:1.15rem!important}.fpr .size{display:none}
+  .fcard .pnote,.fcard .limited,.fcard .ftag{display:none!important}
+  .fcard .fbtns{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;gap:5px!important}
+  .fcard .fbtns .add{min-height:38px;padding:6px 8px!important;font-size:.82rem!important}
+  #shop .result-count{display:none!important}
+  /* about text: short, with Read more */
+  .seo-copy.clamp{max-height:320px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+  .readmore{margin-top:8px}
+  /* one bottom bar: WhatsApp (+ cart once something is in it) */
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .fab,.fcart{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;height:52px;justify-content:center;box-shadow:0 8px 22px #0004}
+  .fab{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));padding:0 16px!important;gap:8px!important;font-size:1rem}
+  .fab span{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important}
+  .fab svg{width:22px!important;height:22px!important}
+  .fab:has(~ .fcart:not([hidden])){right:calc(50% + 5px)}
+  .fab:has(~ .fcart:not([hidden])) .lbl-long{display:none!important}
+  .fab:has(~ .fcart:not([hidden])) .lbl-short{display:inline!important}
+  .fcart{left:calc(50% + 5px)!important;right:calc(10px + env(safe-area-inset-right,0px));padding:0 10px!important;gap:6px!important}
+  .fcart #fcartN,.fcart svg{display:none!important}.fcart b{font-size:1rem!important}.fcart .go{font-size:.82rem!important;padding:5px 9px!important;white-space:nowrap}
 }
 /* ===== Winking Snowman Mug (limited edition) ===== */
 .hero-new{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;padding:7px 14px;border-radius:999px;background:#eaf6ff;color:#0f4c75;font-weight:900;font-size:.86rem;text-decoration:none;box-shadow:0 0 0 2px #9fd3f5,0 6px 16px #0003;animation:snowpulse 2.4s ease-in-out infinite}
@@ -1435,7 +1494,7 @@ details.gp .qrframe{display:inline-block}
 
 <a class="fab" id="fabWA" href="https://wa.me/919096810210" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
   <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/></svg>
-  <span>Order on WhatsApp</span>
+  <span class="lbl-long">Order on WhatsApp</span><span class="lbl-short">WhatsApp</span>
 </a>
 
 <button class="fcart" id="fcart" type="button" hidden aria-label="Open cart">
@@ -2202,7 +2261,7 @@ const galleryHTML = p => { const ph = photosOf(p); if (ph.length < 2) return `<i
   return `<div class="gal"${p.autoplay ? ' data-auto' : ''} data-n="${ph.length}"><div class="gal-track">${ph.map((s, i) => `<img class="${i ? 'gimg' : 'ph gimg'}" src="${s}" alt="${i ? p.name + ', photo ' + (i + 1) : p.name}" loading="lazy" decoding="async" draggable="false">`).join('')}</div>
   <button class="gal-btn prev" type="button" data-gal="-1" aria-label="Previous photo">‹</button><button class="gal-btn next" type="button" data-gal="1" aria-label="Next photo">›</button>
   <div class="gal-dots" aria-hidden="true">${ph.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div><span class="gal-count">1/${ph.length}</span></div>`; };
-const card = p => `<article id="${p.slug}" class="card${p.variants ? ' has-var' : ''} mat-${p.mat}${p.spotlight || p.headline ? ' is-spot' : ''}${p.headline ? ' is-ginger' : ''}${p.royal ? ' is-royal' : ''}${p.ltd ? ' is-ltd' : ''}${p.was && !p.salePct ? ' is-offer' : ''}${p.salePct ? ' is-sale' : ''}">
+const card = p => `<article id="${p.slug}" class="card${p.variants ? ' has-var' : ''} mat-${p.mat}${p.spotlight || p.headline ? ' is-spot' : ''}${p.headline ? ' is-ginger' : ''}${p.royal ? ' is-royal' : ''}${p.ltd ? ' is-ltd' : ''}${p.was && !p.salePct ? ' is-offer' : ''}${p.salePct ? ' is-sale' : ''}${p.stock <= 0 ? ' is-out' : ''}">
   <div class="art photo">${galleryHTML(p)}
     <span class="matpill">${MATLABEL[p.mat]}</span>
     ${stockBadge(p)}
@@ -2879,6 +2938,14 @@ document.addEventListener('click', e => {
   a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
   gaTrack('whatsapp_product', { item_id: p.slug, value: vPrice(p, i), currency: 'INR' });
 }, true);
+/* ---------- phones: shorten the long about text ---------- */
+{ const sc = document.querySelector('.seo-copy');
+  if (sc && matchMedia('(max-width:760px)').matches) {
+    sc.classList.add('clamp');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip readmore'; b.textContent = 'Read more about us';
+    b.addEventListener('click', () => { sc.classList.remove('clamp'); b.remove(); });
+    sc.after(b);
+  } }
 /* ---------- Winking Snowman Mug banner ---------- */
 { const sm = PRODUCTS.find(p => p.ltd);
   if (sm && $('#snowman-mug')) {
