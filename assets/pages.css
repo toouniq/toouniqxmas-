@@ -62,6 +62,8 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{fo
 .pprice b{font:700 2.3rem/1 var(--fd);color:var(--cran)}
 .pprice s{color:var(--soft);font-weight:800;font-size:1.1rem}
 .pprice .off{align-self:center;background:#1f6b531a;color:var(--pine);border-radius:999px;padding:3px 11px;font-weight:800;font-size:.8rem}
+.pprice .off.sold{background:#5b414820;color:#5b4148}
+.psold{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:#fff3d6;font-weight:800;color:#6b4a00;max-width:470px}
 .ptag{display:inline-block;margin:0;background:#ffc85740;color:#8a5a00;font-weight:800;font-size:.9rem;border-radius:14px;padding:5px 12px}
 .popts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;border:0;padding:0}
 .popts legend{font-weight:800;color:var(--soft);font-size:.85rem;margin-bottom:8px;padding:0}
