@@ -1006,6 +1006,12 @@ details.gp .qrframe{display:inline-block}
   .fcart{left:calc(50% + 5px)!important;right:calc(10px + env(safe-area-inset-right,0px));padding:0 10px!important;gap:6px!important}
   .fcart #fcartN,.fcart svg{display:none!important}.fcart b{font-size:1rem!important}.fcart .go{font-size:.82rem!important;padding:5px 9px!important;white-space:nowrap}
 }
+/* ===== cookie notice ===== */
+.consent{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;max-width:380px;display:grid;gap:8px;padding:12px 14px;border-radius:16px;background:#2b1a20f2;color:#fff;font-size:.85rem;line-height:1.4;box-shadow:0 10px 30px #0005}
+.consent p{margin:0}.consent a{color:#ffd79a}
+.consent div{display:flex;gap:8px}.consent button{min-height:36px;padding:6px 16px;border-radius:999px;font:800 .85rem var(--font-body);cursor:pointer;border:0}
+.c-ok{background:#ffd79a;color:#2b1a20}.c-no{background:transparent;color:#fff;border:1.5px solid #ffffff66!important}
+@media (max-width:760px){.consent{left:10px;right:10px;max-width:none;bottom:calc(72px + env(safe-area-inset-bottom,0px));font-size:.76rem;grid-template-columns:1fr auto;align-items:center;padding:10px 12px}.consent div{flex-direction:column;gap:6px}.consent button{min-height:32px;padding:4px 14px}}
 /* ===== Starlight Reindeer Tree Lamp: starry-night showcase ===== */
 .starl{padding-block:22px 8px}
 .sl-card{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding:26px;border-radius:32px;color:#fff4e0;background:radial-gradient(120% 90% at 30% 40%,#3a2a4a 0,#1d1730 55%,#120f1f 100%);box-shadow:0 22px 50px #120f1f66}
@@ -1451,7 +1457,7 @@ details.gp .qrframe{display:inline-block}
       <article class="tcard"><h3>Replacement policy</h3><p><b>Broken in transit?</b> Send us an unboxing video on WhatsApp within 48 hours of delivery and we&rsquo;ll send a <b>free replacement</b>. We offer replacements only, not refunds.</p><p><b>Wrong item?</b> We&rsquo;ll exchange it free.</p><p>Many pieces are handmade, so small differences in colour or finish are normal. For anything else, message us on WhatsApp and we&rsquo;ll sort it out.</p></article>
       <article class="tcard"><h3>Safe payment</h3><p>Pay by <b>UPI</b> (Google Pay, PhonePe, Paytm) or by <b>card, UPI or net banking through Razorpay</b>.</p><p>Not sure? Choose <b>&ldquo;Pay after you confirm&rdquo;</b>: send your order first, we confirm stock and delivery on WhatsApp, then you pay.</p></article>
       <article class="tcard"><h3>Delivery</h3><p>Packed and dispatched in <b>1&ndash;2 working days</b>. Usually 2&ndash;4 days in Maharashtra, 4&ndash;7 days in other states.</p><p>Shipping is &#8377;120/kg in Maharashtra and &#8377;150/kg in other states. You see the exact amount before you order.</p><p>Order by <b>15 December</b> (Maharashtra: 18 December) for delivery before Christmas.</p></article>
-      <article class="tcard"><h3>Privacy</h3><p>We use your name, phone and address only to deliver your order and talk to you about it. We never sell or share your details.</p><p>This site uses Google Analytics and the Meta Pixel to count visits and improve the shop. Your cart and details are saved only on your own phone.</p></article>
+      <article class="tcard"><h3>Privacy</h3><p>We use your name, phone and address only to deliver your order and talk to you about it. We never sell or share your details.</p><p>This site uses Google Analytics and the Meta Pixel to count visits and improve the shop and our ads; choose “No thanks” on the cookie notice to switch them off. Your cart and details are saved only on your own phone.</p></article>
     </div>
     <div class="reviews" id="reviews" hidden><h3>Happy customers</h3><div class="rev-grid" id="revGrid"></div></div>
   </section>
@@ -1566,6 +1572,10 @@ details.gp .qrframe{display:inline-block}
   </div>
 </footer>
 
+<div class="consent" id="consent" role="region" aria-label="Cookie notice" hidden>
+  <p>We use cookies for Google Analytics and the Meta Pixel to improve the shop and our ads. <a href="#trust">Privacy</a></p>
+  <div><button type="button" class="c-ok" data-consent="ok">OK</button><button type="button" class="c-no" data-consent="no">No thanks</button></div>
+</div>
 <a class="fab" id="fabWA" href="https://wa.me/919096810210" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
   <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/></svg>
   <span class="lbl-long">Order on WhatsApp</span><span class="lbl-short">WhatsApp</span>
@@ -1860,9 +1870,29 @@ const SND = (() => {
 })();
 
 /* ---------- Google Analytics 4 (only runs when CONFIG.ga4Id is set and the page is on your own website) ---------- */
+/* ---------- consent: tracking runs unless the visitor chose "No thanks" ---------- */
+const TRACK_OK = () => { try { return localStorage.getItem('toouniq-consent') !== 'no'; } catch (e) { return true; } };
+/* ---------- catalogue id: same id as products.xml (Meta + Google catalogues) ---------- */
+const catId = p => String(p.slug).slice(0, 50);
+/* ---------- where this visitor came from (kept 30 days, sent with orders) ---------- */
+const SRC = (() => {
+  let s = null; try { s = JSON.parse(localStorage.getItem('toouniq-src') || 'null'); } catch (e) {}
+  const q = new URLSearchParams(location.search), ua = navigator.userAgent || '', pick = k => (q.get(k) || '').slice(0, 80);
+  let cur = null;
+  if (q.get('utm_source') || q.get('utm_campaign')) cur = { source: pick('utm_source') || 'unknown', medium: pick('utm_medium'), campaign: pick('utm_campaign'), content: pick('utm_content') };
+  else if (q.get('fbclid')) cur = { source: /Instagram/i.test(ua) ? 'instagram' : 'facebook', medium: 'meta click' };
+  else if (q.get('gclid')) cur = { source: 'google', medium: 'ad' };
+  else if (/Instagram/i.test(ua)) cur = { source: 'instagram', medium: 'social' };
+  else if (/FBAN|FBAV|FB_IAB/i.test(ua)) cur = { source: 'facebook', medium: 'social' };
+  else { try { const r = document.referrer && new URL(document.referrer).hostname; if (r && r !== location.hostname) cur = { source: r.replace(/^www\./, ''), medium: /google|bing|yahoo|duckduckgo/.test(r) ? 'search' : 'referral' }; } catch (e) {} }
+  if (cur) { cur.t = Date.now(); s = cur; try { localStorage.setItem('toouniq-src', JSON.stringify(s)); } catch (e) {} }
+  if (s && Date.now() - (s.t || 0) > 30 * 864e5) s = null;
+  return s || { source: 'direct' };
+})();
+const srcText = () => [SRC.source, SRC.medium, SRC.campaign && 'campaign ' + SRC.campaign, SRC.content].filter(Boolean).join(' · ');
 const gaTrack0 = (() => {
   const id = (CONFIG.ga4Id || '').trim();
-  if (!/^G-[A-Z0-9]+$/i.test(id) || !/^https?:$/.test(location.protocol)) return () => {};
+  if (!/^G-[A-Z0-9]+$/i.test(id) || !/^https?:$/.test(location.protocol) || !TRACK_OK()) return () => {};
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
@@ -1881,7 +1911,7 @@ const gaTrack0 = (() => {
 /* ---------- Meta Pixel (only on your own website) ---------- */
 const metaTrack = (() => {
   const id = String(CONFIG.metaPixelId || '').trim();
-  if (!/^\d{10,20}$/.test(id) || !/^https?:$/.test(location.protocol)) return () => {};
+  if (!/^\d{10,20}$/.test(id) || !/^https?:$/.test(location.protocol) || !TRACK_OK()) return () => {};
   !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
     if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
     s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
@@ -1893,21 +1923,23 @@ const metaTrack = (() => {
     add_to_wishlist: p => ['AddToWishlist', { content_ids: ids(p), value: p.value, currency: 'INR' }],
     checkout_details: p => ['InitiateCheckout', { content_ids: ids(p), num_items: p.num_items, value: p.value, currency: 'INR' }],
     add_payment_info: p => ['AddPaymentInfo', { value: p.value, currency: 'INR' }],
-    whatsapp_order: p => ['Lead', { value: p.value, currency: 'INR', content_name: 'WhatsApp order' }],
+    whatsapp_order: p => ['Lead', { value: p.value, currency: 'INR', content_name: 'WhatsApp order', content_ids: p.ids, content_type: 'product', num_items: p.num_items, order_id: p.order_id, traffic_source: p.source, utm_campaign: p.campaign }],
+    purchase: p => ['Purchase', { value: p.value, currency: 'INR', content_ids: (p.items || []).map(i => String(i.item_id)), content_type: 'product', num_items: p.num_items, order_id: p.transaction_id, traffic_source: p.source, utm_campaign: p.campaign }],
     whatsapp_chat: () => ['Contact', {}],
     whatsapp_product: p => ['Contact', { content_ids: [p.item_id], value: p.value, currency: 'INR' }],
     ask_santa: p => ['Search', { search_string: p.question }]
   };
   const CUSTOM = { share: 'Share', instagram_click: 'InstagramClick', store_map_click: 'StoreMapClick', order_desk_copy: 'OrderDeskCopy', buy_now: 'BuyNow', pay_choice: 'PayChoice' };
   return (name, params = {}) => { try {
-    if (MAP[name]) { const [ev, data] = MAP[name](params); fbq('track', ev, data); }
+    if (!TRACK_OK()) return;
+    if (MAP[name]) { const [ev, data] = MAP[name](params); if (params.event_id) fbq('track', ev, data, { eventID: params.event_id }); else fbq('track', ev, data); }
     else if (CUSTOM[name]) fbq('trackCustom', CUSTOM[name], params);
   } catch (e) {} };
 })();
-const gaTrack = (name, params) => { gaTrack0(name, params); metaTrack(name, params); };
+const gaTrack = (name, params) => { if (!TRACK_OK()) return; gaTrack0(name, params); metaTrack(name, params); };
 const viewed = new Set();
 function trackView(p, v) { if (!p || viewed.has(p.id)) return; viewed.add(p.id); gaTrack('view_item', { currency: 'INR', value: (v && v.price) || p.price, items: [gaItem(p, v)] }); }
-const gaItem = (p, v, q = 1) => ({ item_id: p.id, item_name: p.name + (v ? ' (' + v.name + ')' : ''), item_category: MATLABEL ? (MATLABEL[p.mat] || p.mat) : p.mat, price: (v && v.price) || p.price, quantity: q });
+const gaItem = (p, v, q = 1) => ({ item_id: catId(p), item_name: p.name + (v ? ' (' + v.name + ')' : ''), item_category: MATLABEL ? (MATLABEL[p.mat] || p.mat) : p.mat, price: (v && v.price) || p.price, quantity: q });
 
 
 /* ---------- cute illustrations ---------- */
@@ -2471,7 +2503,7 @@ function addItem(id, btn) {
 const SITE = 'https://toouniq.github.io/toouniqxmas-/';
 async function shareProduct(p) {
   const url = SITE + '#' + p.slug, text = `Look at this ${p.name} from Toouniq Christmas Market, ${fromPrice(p)} 🎄`;
-  gaTrack('share', { method: navigator.share ? 'native' : 'whatsapp', item_id: p.slug });
+  gaTrack('share', { method: navigator.share ? 'native' : 'whatsapp', item_id: catId(p) });
   if (navigator.share) { try { await navigator.share({ title: p.name, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n' + url); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
 }
@@ -2569,6 +2601,7 @@ function orderText() {
   const ref = ($('#utr') && $('#utr').value.trim()) || '';
   const later = payWhen() === 'later', rzp = payWhen() === 'rzp';
   t += `\n\n*Payment:* ${rzp ? `${money(tt.grand)} paid via Razorpay${ref ? ` · Payment ID ${ref}` : ' (sharing the payment ID here)'}` : later ? `will pay ${money(tt.grand)} by UPI after you confirm` : `${money(tt.grand)} by UPI${ref ? ` · Ref no. ${ref}` : ' (sharing the screenshot here)'}`}\n\n🎄 "${Q.q}" (${Q.by})`;
+  t += `\n\n(Ref: ${srcText()})`;
   return t;
 }
 const upiLink = amt => `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.upiName)}&cu=INR${amt > 0 ? '&am=' + amt : ''}&tn=${encodeURIComponent('Toouniq ' + (typeof orderId === 'string' ? orderId : 'order'))}`;
@@ -2648,7 +2681,9 @@ $('#waOrder').addEventListener('click', e => {
     return;
   }
   $('#waOrder').href = `${waBase}?text=${encodeURIComponent(orderText())}`;
-  { const t = totals(); gaTrack('begin_checkout', { currency: 'INR', value: t.grand, shipping: t.ship, items: t.l.map(x => gaItem(x.p, x.v, x.q)) }); gaTrack('whatsapp_order', { currency: 'INR', value: t.grand, state: shipState }); }
+  { const t = totals(); gaTrack('begin_checkout', { currency: 'INR', value: t.grand, shipping: t.ship, items: t.l.map(x => gaItem(x.p, x.v, x.q)) }); const ref = (($('#utr') && $('#utr').value) || '').trim();
+    gaTrack('whatsapp_order', { currency: 'INR', value: t.grand, state: shipState, event_id: orderId, order_id: orderId, ids: [...new Set(t.l.map(x => catId(x.p)))], num_items: t.l.reduce((a, x) => a + x.q, 0), source: srcText(), campaign: SRC.campaign || '' });
+    if (payWhen() === 'rzp' && /^pay_[A-Za-z0-9]{6,}$/.test(ref)) gaTrack('purchase', { transaction_id: orderId, event_id: orderId + '-paid', currency: 'INR', value: t.grand, shipping: t.ship, num_items: t.l.reduce((a, x) => a + x.q, 0), items: t.l.map(x => gaItem(x.p, x.v, x.q)), payment_type: 'razorpay', source: srcText(), campaign: SRC.campaign || '' }); }
   setTimeout(showThanks, 400);
 });
 const DKEYS = ['custName', 'custPhone', 'custHouse', 'custLandmark', 'custCity', 'custPin', 'custNote'];
@@ -3005,7 +3040,7 @@ document.addEventListener('click', e => {
   const price = money(vPrice(p, i)), url = SITE + '#' + p.slug;
   const msg = p.stock <= 0 ? `Hi Toouniq! The *${p.name}* shows sold out. Please tell me when it's back in stock.\n${url}` : `Hi Toouniq! I want the *${p.name}*${v ? ` (${v.name})` : ''} for ${price}. Is it in stock?\n${url}`;
   a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
-  gaTrack('whatsapp_product', { item_id: p.slug, value: vPrice(p, i), currency: 'INR' });
+  gaTrack('whatsapp_product', { item_id: catId(p), value: vPrice(p, i), currency: 'INR' });
 }, true);
 /* ---------- phones: shorten the long about text ---------- */
 { const sc = document.querySelector('.seo-copy');
@@ -3014,6 +3049,15 @@ document.addEventListener('click', e => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'chip readmore'; b.textContent = 'Read more about us';
     b.addEventListener('click', () => { sc.classList.remove('clamp'); b.remove(); });
     sc.after(b);
+  } }
+/* ---------- cookie notice: shown once; "No thanks" stops analytics and the pixel ---------- */
+{ const c = document.getElementById('consent'); let choice = null; try { choice = localStorage.getItem('toouniq-consent'); } catch (e) {}
+  if (c && !choice) {
+    setTimeout(() => { c.hidden = false; }, 2500);
+    c.addEventListener('click', e => { const b = e.target.closest('[data-consent]'); if (!b) return;
+      try { localStorage.setItem('toouniq-consent', b.dataset.consent); } catch (e) {}
+      if (b.dataset.consent === 'no') { try { if (window.fbq) fbq('consent', 'revoke'); if (window.gtag) gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); } catch (e) {} }
+      c.hidden = true; });
   } }
 /* ---------- Starlight Reindeer Tree Lamp showcase ---------- */
 { const p = PRODUCTS.find(x => x.starlight), ph = document.getElementById('slPhoto');
@@ -3031,7 +3075,7 @@ document.addEventListener('click', e => {
       wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hi Toouniq! I'd like the *Starlight Reindeer Tree Lamp* (${v.name}, ${money(v.price)}). Is it in stock?\n${SITE}#${p.slug}`)}`; };
     document.querySelectorAll('[data-slsize]').forEach(b => b.addEventListener('click', () => { size = +b.dataset.slsize; paint(); if (size === 1) { pause = Date.now() + 9000; show(3); } }));
     buy.addEventListener('click', () => { selVar[p.id] = size; gaTrack('quick_pick', { pick: 'starlight_buy', size: p.variants[size].name }); buyNow(p.id + '~' + size, buy); });
-    wa.addEventListener('click', () => gaTrack('whatsapp_product', { item_id: p.slug, value: p.variants[size].price, currency: 'INR' }));
+    wa.addEventListener('click', () => gaTrack('whatsapp_product', { item_id: catId(p), value: p.variants[size].price, currency: 'INR' }));
     paint();
   } }
 /* ---------- Christmas Mug Parade: gentle auto-scroll, pauses when touched ---------- */
@@ -3087,7 +3131,7 @@ document.addEventListener('click', e => {
       gaTrack('character_click', { character: 'snowman_mug_buy_' + q });
       buyNow(sm.id, e.currentTarget); upd();
     }));
-    $('[data-wa-snow]').addEventListener('click', e => { const a = e.currentTarget; a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hi Toouniq! I'm interested in the *Winking Snowman Christmas Mug* (350 ml, limited edition, ${money(sm.price)} each). Is it in stock?\n${SITE}#${sm.slug}`)}`; gaTrack('whatsapp_product', { item_id: sm.slug, value: sm.price, currency: 'INR' }); }, true);
+    $('[data-wa-snow]').addEventListener('click', e => { const a = e.currentTarget; a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hi Toouniq! I'm interested in the *Winking Snowman Christmas Mug* (350 ml, limited edition, ${money(sm.price)} each). Is it in stock?\n${SITE}#${sm.slug}`)}`; gaTrack('whatsapp_product', { item_id: catId(sm), value: sm.price, currency: 'INR' }); }, true);
   } }
 /* ---------- Hootie banner: tap to light + buy a size ---------- */
 { const ow = PRODUCTS.find(p => p.slug === 'hootie-the-christmas-owl-led-candle-holder');
@@ -3098,7 +3142,7 @@ document.addEventListener('click', e => {
     if ('IntersectionObserver' in window && !RM) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(() => setLit(true), 900); } }, { threshold: .5 }); io.observe(ph); }
     ow.variants.forEach((v, i) => { const el = $('#hootP' + i); if (el) el.textContent = money(v.price); });
     $$('[data-hoot]').forEach(b => b.addEventListener('click', e => { const i = +b.dataset.hoot; selVar[ow.id] = i; buyNow(ow.id + '~' + i, e.currentTarget); }));
-    $('[data-wa-hoot]').addEventListener('click', e => { const a = e.currentTarget; a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hi Toouniq! I'm interested in *Hootie the Christmas Owl* (5 inch ${money(ow.variants[0].price)} / 6 inch ${money(ow.variants[1].price)}). Is it in stock?\n${SITE}#${ow.slug}`)}`; gaTrack('whatsapp_product', { item_id: ow.slug, value: ow.price, currency: 'INR' }); }, true);
+    $('[data-wa-hoot]').addEventListener('click', e => { const a = e.currentTarget; a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hi Toouniq! I'm interested in *Hootie the Christmas Owl* (5 inch ${money(ow.variants[0].price)} / 6 inch ${money(ow.variants[1].price)}). Is it in stock?\n${SITE}#${ow.slug}`)}`; gaTrack('whatsapp_product', { item_id: catId(ow), value: ow.price, currency: 'INR' }); }, true);
   } }
 /* ---------- auto-sliding product carousels (products with autoplay: true) ---------- */
 (function () {
