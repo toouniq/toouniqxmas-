@@ -2487,7 +2487,7 @@ const vPrice = (p, i) => (p.variants && p.variants[i] && p.variants[i].price) ||
 const fromPrice = p => p.variants && p.variants.some(v => v.price && v.price !== p.price) ? 'from ' + money(Math.min(...p.variants.map(v => v.price || p.price))) : money(p.price);
 const unitsOf = k => { const p = byId[pidOf(k)], vi = k.includes('~') ? +k.split('~')[1] : -1; return (p && p.variants && p.variants[vi] && p.variants[vi].units) || 1; };
 const inCart = pid => Object.keys(cart).filter(k => pidOf(k) === pid).reduce((s, k) => s + cart[k] * unitsOf(k), 0);
-const left = p => Math.max(0, (p.stock ?? 99) - inCart(p.id));
+const left = p => Math.max(0, (p.stock == null ? 99 : p.stock) - inCart(p.id));
 /* designs with their own stock (e.g. 3D mugs): v.stock pieces of that design */
 const vOf = id => { const p = byId[pidOf(id)], vi = id.includes('~') ? +id.split('~')[1] : -1; return p && p.variants && p.variants[vi]; };
 const vLeft = id => { const v = vOf(id); return v && v.stock != null ? Math.max(0, v.stock - (cart[id] || 0) * (v.units || 1)) : Infinity; };
