@@ -1950,7 +1950,9 @@ const catId = p => String(p.slug).slice(0, 50);
 /* ---------- where this visitor came from (kept 30 days, sent with orders) ---------- */
 const SRC = (() => {
   let s = null; try { s = JSON.parse(localStorage.getItem('toouniq-src') || 'null'); } catch (e) {}
-  const q = new URLSearchParams(location.search), ua = navigator.userAgent || '', pick = k => (q.get(k) || '').slice(0, 80);
+  const q = (() => { const h = new URLSearchParams(location.search); if (h.get('utm_source') || h.get('utm_campaign') || h.get('fbclid') || h.get('gclid')) return h;
+    try { const r = document.referrer && new URL(document.referrer); if (r && r.hostname === location.hostname && r.search) return new URLSearchParams(r.search); } catch (e) {} return h; })(),
+    ua = navigator.userAgent || '', pick = k => (q.get(k) || '').slice(0, 80);
   let cur = null;
   if (q.get('utm_source') || q.get('utm_campaign')) cur = { source: pick('utm_source') || 'unknown', medium: pick('utm_medium'), campaign: pick('utm_campaign'), content: pick('utm_content') };
   else if (q.get('fbclid')) cur = { source: /Instagram/i.test(ua) ? 'instagram' : 'facebook', medium: 'meta click' };
@@ -1958,11 +1960,40 @@ const SRC = (() => {
   else if (/Instagram/i.test(ua)) cur = { source: 'instagram', medium: 'social' };
   else if (/FBAN|FBAV|FB_IAB/i.test(ua)) cur = { source: 'facebook', medium: 'social' };
   else { try { const r = document.referrer && new URL(document.referrer).hostname; if (r && r !== location.hostname) cur = { source: r.replace(/^www\./, ''), medium: /google|bing|yahoo|duckduckgo/.test(r) ? 'search' : 'referral' }; } catch (e) {} }
-  if (cur) { cur.t = Date.now(); s = cur; try { localStorage.setItem('toouniq-src', JSON.stringify(s)); } catch (e) {} }
   if (s && Date.now() - (s.t || 0) > 30 * 864e5) s = null;
+  /* a tagged ad (utm) beats an ad click id (fbclid/gclid), which beats a guess from the app or referrer; a weaker clue never overwrites a stronger one within 30 days */
+  if (cur) { cur.rank = q.get('utm_source') || q.get('utm_campaign') ? 3 : q.get('fbclid') || q.get('gclid') ? 2 : 1;
+    if (!s || cur.rank >= (s.rank || 1)) { cur.t = Date.now(); s = cur; try { localStorage.setItem('toouniq-src', JSON.stringify(s)); } catch (e) {} } }
   return s || { source: 'direct' };
 })();
 const srcText = () => [SRC.source, SRC.medium, SRC.campaign && 'campaign ' + SRC.campaign, SRC.content].filter(Boolean).join(' · ');
+/* ---------- visit history for the order message: first page, visits, device ---------- */
+const VISIT = (() => {
+  let v = null; try { v = JSON.parse(localStorage.getItem('toouniq-visit') || 'null'); } catch (e) {}
+  const now = Date.now(); if (!v || now - (v.first || 0) > 60 * 864e5) v = { first: now, visits: 0 };
+  let fresh = true; try { fresh = !sessionStorage.getItem('toouniq-sess'); sessionStorage.setItem('toouniq-sess', '1'); } catch (e) {}
+  if (fresh) v.visits = (v.visits || 0) + 1;
+  if (!v.land) {
+    let land = new URLSearchParams(location.search).get('buy') || '';
+    if (!land) { try { const r = document.referrer && new URL(document.referrer);
+      if (r && r.hostname === location.hostname) { const m = r.pathname.match(/\/p\/([^/]+)\//), m2 = r.pathname.match(/\/toouniqxmas-\/([^/]+)\/$/); land = m ? m[1] : m2 ? 'page:' + m2[1] : ''; } } catch (e) {} }
+    if (!land && location.hash.length > 1) land = location.hash.slice(1);
+    v.land = (land || 'home').slice(0, 90);
+  }
+  try { localStorage.setItem('toouniq-visit', JSON.stringify(v)); } catch (e) {}
+  return v;
+})();
+const devText = () => { const ua = navigator.userAgent || '';
+  const dev = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'phone' : 'computer';
+  const app = /Instagram/i.test(ua) ? 'Instagram app' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'Facebook app' : /SamsungBrowser/i.test(ua) ? 'Samsung browser' : /Edg/i.test(ua) ? 'Edge' : /CriOS|Chrome/i.test(ua) ? 'Chrome' : /FxiOS|Firefox/i.test(ua) ? 'Firefox' : /Safari/i.test(ua) ? 'Safari' : '';
+  return [dev, app].filter(Boolean).join(', '); };
+const refText = () => {
+  const l = VISIT.land || 'home', p = PRODUCTS.find(x => x.slug === l);
+  const land = l === 'home' ? 'homepage' : l.startsWith('page:') ? l.slice(5).replace(/-/g, ' ') + ' page' : p ? p.name.split(' – ')[0] : 'homepage #' + l;
+  const d = new Date(VISIT.first || Date.now()), day = d.getDate() + ' ' + d.toLocaleString('en-IN', { month: 'short' });
+  const visits = (VISIT.visits || 1) <= 1 ? 'first visit' : `${VISIT.visits} visits since ${day}`;
+  return [srcText(), 'first page: ' + land, visits, devText()].join(' | ');
+};
 const gaTrack0 = (() => {
   const id = (CONFIG.ga4Id || '').trim();
   if (!/^G-[A-Z0-9]+$/i.test(id) || !/^https?:$/.test(location.protocol) || !TRACK_OK()) return () => {};
@@ -2644,7 +2675,7 @@ const waBase = `https://wa.me/${CONFIG.whatsapp}`;
     g.addEventListener('click', e => { const b = e.target.closest('[data-bsbuy]'); if (b) buyNow(b.dataset.bsbuy, b); });
   } else if (g) document.getElementById('big-santa-dolls').hidden = true; }
 
-const QUOTES = [
+const XMAS_QUOTES = [
   { q: 'May your home be filled with warm lights, soft snow and the people you love most.', by: 'Team Toouniq' },
   { q: 'I will honour Christmas in my heart, and try to keep it all the year.', by: 'Charles Dickens, A Christmas Carol' },
   { q: 'The best gifts are wrapped in love and tied with a smile. Merry Christmas!', by: 'Team Toouniq' },
@@ -2654,6 +2685,22 @@ const QUOTES = [
   { q: 'Wishing you cocoa-warm hugs, cookie-sweet moments and a very merry Christmas.', by: 'Team Toouniq' },
   { q: 'Peace on earth will come to stay, when we live Christmas every day.', by: 'Helen Steiner Rice' }
 ];
+const NY_QUOTES = [
+  { e: '✨', q: 'Wishing you a happy, healthy and joy-filled New Year!', by: 'Team Toouniq' },
+  { e: '✨', q: 'May the new year bring you warm homes, full hearts and many reasons to smile.', by: 'Team Toouniq' },
+  { e: '✨', q: 'Here is to new beginnings, cosy evenings and happy surprises in the year ahead.', by: 'Team Toouniq' },
+  { e: '✨', q: 'Thank you for choosing a small family shop. Happy New Year from all of us at Toouniq!', by: 'Mithun & Rashmi' },
+  { e: '✨', q: 'May every day of the new year sparkle a little brighter.', by: 'Team Toouniq' }
+];
+const GIFT_QUOTES = [
+  { e: '🎁', q: 'Thank you for shopping with a small family shop. Your support means the world to us!', by: 'Mithun & Rashmi' },
+  { e: '🎁', q: 'The best gifts are chosen with love. We hope this one brings a big smile.', by: 'Team Toouniq' },
+  { e: '🎁', q: 'Little things make a house feel like home. Enjoy your new piece!', by: 'Team Toouniq' }
+];
+/* greeting follows the season: Christmas (Nov to 25 Dec), New Year (26 Dec to 15 Jan), thank-you wishes the rest of the year */
+const QUOTES = (() => { const d = new Date(), m = d.getMonth(), day = d.getDate();
+  if ((m === 11 && day >= 26) || (m === 0 && day <= 15)) return NY_QUOTES;
+  if (m === 10 || m === 11) return XMAS_QUOTES; return GIFT_QUOTES; })();
 let quoteIdx = Math.floor(Math.random() * QUOTES.length);
 let orderId = 'TQ-' + Date.now().toString(36).slice(-5).toUpperCase();
 const FIELDS = [
@@ -2704,8 +2751,8 @@ function orderText() {
   const Q = QUOTES[quoteIdx];
   const ref = ($('#utr') && $('#utr').value.trim()) || '';
   const later = payWhen() === 'later', rzp = payWhen() === 'rzp';
-  t += `\n\n*Payment:* ${rzp ? `${money(tt.grand)} paid via Razorpay${ref ? ` · Payment ID ${ref}` : ' (sharing the payment ID here)'}` : later ? `will pay ${money(tt.grand)} by UPI after you confirm` : `${money(tt.grand)} by UPI${ref ? ` · Ref no. ${ref}` : ' (sharing the screenshot here)'}`}\n\n🎄 "${Q.q}" (${Q.by})`;
-  t += `\n\n(Ref: ${srcText()})`;
+  t += `\n\n*Payment:* ${rzp ? `${money(tt.grand)} paid via Razorpay${ref ? ` · Payment ID ${ref}` : ' (sharing the payment ID here)'}` : later ? `will pay ${money(tt.grand)} by UPI after you confirm` : `${money(tt.grand)} by UPI${ref ? ` · Ref no. ${ref}` : ' (sharing the screenshot here)'}`}\n\n${Q.e || '🎄'} "${Q.q}" (${Q.by})`;
+  t += `\n\n(Ref: ${refText()})`;
   return t;
 }
 const upiLink = amt => `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.upiName)}&cu=INR${amt > 0 ? '&am=' + amt : ''}&tn=${encodeURIComponent('Toouniq ' + (typeof orderId === 'string' ? orderId : 'order'))}`;
