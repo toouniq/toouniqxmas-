@@ -1913,7 +1913,9 @@ const CONFIG = {
   shipHome: "Maharashtra", shipHomeRate: 120, shipOtherRate: 150,  // rupees per kg
   christmas: "2026-12-25T00:00:00+05:30",
   metaPixelId: "2616097948834687",   // Meta Pixel ID from Events Manager. Leave empty to turn the Pixel off.
-  ga4Id: "G-1XWSGB7HWW"   // Google Analytics 4 Measurement ID, looks like "G-ABC123XYZ". Leave empty to turn analytics off.
+  ga4Id: "G-1XWSGB7HWW",   // Google Analytics 4 Measurement ID, looks like "G-ABC123XYZ". Leave empty to turn analytics off.
+  crmUrl: "https://script.google.com/macros/s/AKfycbyitSxn862IYAQTipcisCdldXJx-3J3pCz6sT9Pj1N9OPnHcfeQN8MzThf8RGe-u9NqxQ/exec",   // Toouniq CRM (Google Apps Script web app URL). Website orders are copied to the CRM sheet. Leave empty to turn off.
+  crmToken: "tq-crm-7f3k9"
 };
 /* ======================================= */
 
@@ -2937,8 +2939,22 @@ $('#waOrder').addEventListener('click', e => {
   { const t = totals(); gaTrack('begin_checkout', { currency: 'INR', value: t.grand, shipping: t.ship, items: t.l.map(x => gaItem(x.p, x.v, x.q)) }); const ref = (($('#utr') && $('#utr').value) || '').trim();
     gaTrack('whatsapp_order', { currency: 'INR', value: t.grand, state: shipState, event_id: orderId, order_id: orderId, ids: [...new Set(t.l.map(x => catId(x.p)))], num_items: t.l.reduce((a, x) => a + x.q, 0), source: srcText(), campaign: SRC.campaign || '' });
     if (payWhen() === 'rzp' && /^pay_[A-Za-z0-9]{6,}$/.test(ref)) gaTrack('purchase', { transaction_id: orderId, event_id: orderId + '-paid', currency: 'INR', value: t.grand, shipping: t.ship, num_items: t.l.reduce((a, x) => a + x.q, 0), items: t.l.map(x => gaItem(x.p, x.v, x.q)), payment_type: 'razorpay', source: srcText(), campaign: SRC.campaign || '' }); }
+  crmSend();
   setTimeout(showThanks, 400);
 });
+/* copy each website order to the Toouniq CRM Google Sheet (fire and forget; never blocks the WhatsApp order) */
+function crmSend() {
+  try {
+    if (!CONFIG.crmUrl) return;
+    const t = totals();
+    const body = JSON.stringify({ token: CONFIG.crmToken, id: orderId, items: t.l.map(x => ({ q: x.q, label: x.label, price: x.price })),
+      items_total: t.sum, shipping: t.ship, total: t.grand, name: val('custName'), phone: val('custPhone'),
+      address: [val('custHouse').replace(/\s*\n\s*/g, ', '), val('custLandmark')].filter(Boolean).join(', Landmark: '), city: val('custCity'), state: shipState, pin: val('custPin'),
+      note: val('custNote'), pay: payWhen(), payref: (($('#utr') && $('#utr').value) || '').trim(), ref: refText() });
+    if (navigator.sendBeacon && navigator.sendBeacon(CONFIG.crmUrl, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return;
+    fetch(CONFIG.crmUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+  } catch (e) {}
+}
 const DKEYS = ['custName', 'custPhone', 'custHouse', 'custLandmark', 'custCity', 'custPin', 'custNote'];
 const saved = store.get('toouniq-details', {});
 if (saved.custStreet) { saved.custHouse = [saved.custHouse, saved.custStreet].filter(Boolean).join(', '); delete saved.custStreet; }
