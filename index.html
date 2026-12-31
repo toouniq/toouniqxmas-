@@ -1265,6 +1265,7 @@ html:not(.xmas-season) .xm-tile,html:not(.xmas-season) .headrow [data-buddy="nut
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .capy-offer{background:linear-gradient(120deg,#3a2418,#2c1a12)}:root:not([data-theme="light"]) .capy-txt h2{color:#ffd2b3}:root:not([data-theme="light"]) .capy-txt p{color:#f1dccd}}
 :root[data-theme="dark"] .capy-offer{background:linear-gradient(120deg,#3a2418,#2c1a12)}:root[data-theme="dark"] .capy-txt h2{color:#ffd2b3}:root[data-theme="dark"] .capy-txt p{color:#f1dccd}
 @media (max-width:760px){.capy-offer{grid-template-columns:120px minmax(0,1fr);gap:14px;margin-block:16px 0;border-radius:18px}.capy-img img{border-radius:14px}.capy-txt h2{font-size:1.3rem;margin:6px 0 4px}.capy-txt p:not(.capy-price){display:none}.capy-price b{font-size:1.4rem}.capy-price span{display:none}.capy-acts .capy-more{display:none}}
+.pcode{margin:2px 0 4px;font-size:.78rem;color:var(--ink-soft);letter-spacing:.02em}.pcode b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:var(--surface-2);padding:1px 6px;border-radius:6px}
 </style>
 
 
@@ -2321,40 +2322,40 @@ const COLLABEL = Object.fromEntries(CATS.filter(c => c.g === 'col').map(c => [c.
 
 /* INVENTORY: change stock to the number of pieces you have (0 = sold out). Your products: name, packed weight in kg (estimate, edit to your real weights), price (INR), material, collections, photo */
 const PRODUCTS = [
-  { name: 'Snowman Cutlery Holder', stock: 0, kg: 0.8, price: 350, mat: 'ceramic', cats: ['snowman', 'decoration'], img: 'img/snowman-cutlery-holder.jpg' },
-  { name: 'Christmas Truck Tissue Holder', stock: 0, kg: 0.5, price: 250, mat: 'ceramic', cats: ['decoration'], img: 'img/christmas-truck-tissue-holder.jpg' },
-  { name: 'Penguin Christmas Mug', stock: 3, kg: 0.45, price: 400, mat: 'ceramic', cats: ['drinkware'], img: 'img/penguin-christmas-mug.jpg' },
-  { name: 'Olive House Candle Holder', stock: 11, kg: 0.4, price: 280, mat: 'ceramic', cats: ['houses', 'decoration'], img: 'img/olive-house-candle-holder.jpg', img2: 'img/olive-house-candle-holder-2.jpg' },
-  { name: 'Gingerbread Boy & Girl Mug Set with Gingerbread House', stock: 6, kg: 1.4, size: '2 mugs + 1 house', price: 999, mat: 'ceramic', cats: ['gingerbread', 'drinkware', 'decoration', 'giftsets'], note: 'Limited sets · boy mug, girl mug and iced gingerbread house', headline: true, img: 'img/gingerbread-mug-set.jpg' },
-  { name: 'Royal Nutcracker Guard, Set of 4', stock: 5, kg: 1.6, price: 1050, mat: 'wood', cats: ['nutcracker', 'collectibles', 'decoration'], note: 'Handmade pine wood · heavy quality · gold-finish details', royal: true, img: 'img/royal-nutcracker-set.jpg', gallery: ['img/royal-nutcracker-set.jpg', 'img/nutcracker-captain.jpg', 'img/nutcracker-king.jpg', 'img/nutcracker-guard.jpg', 'img/nutcracker-drummer.jpg'] },
-  { name: 'Royal Nutcracker Soldiers, Set of 6 – Handcrafted Pine Wood Christmas Nutcrackers', stock: 3, kg: 1.8, price: 1250, was: 1500, mat: 'wood', cats: ['nutcracker', 'collectibles', 'decoration', 'giftsets'], note: '₹1,250 for all 6 (₹209 each) · handcrafted pine wood · 6 different soldiers', img: 'img/royal-nutcracker-soldiers-set-of-6.jpg', gallery: ['img/royal-nutcracker-soldiers-set-of-6.jpg', 'img/royal-nutcracker-soldiers-set-of-6-shelf.jpg'] },
-  { name: 'Royal Premium Christmas Ornaments, Pack of 10 – Luxury Tree Baubles 6–10 cm', stock: 3, kg: 0.8, size: '6–10 cm each', price: 405, was: 550, mat: 'mixed', cats: ['ornaments', 'trees', 'decoration', 'giftsets'], note: '10 different designs · 6–10 cm each · best for 4–7 ft trees and above', img: 'img/royal-premium-christmas-ornaments-pack-of-10-tree.jpg', gallery: ['img/royal-premium-christmas-ornaments-pack-of-10-tree.jpg', 'img/royal-premium-christmas-ornaments-pack-of-10-box.jpg'] },
-  { name: 'Big Santa Claus Doll 80 cm – Classic Red Velvet Santa with Gift Sack', stock: 3, kg: 3, size: '80 cm tall', price: 2500, was: 3200, mat: 'fabric', cats: ['santa', 'decoration', 'collectibles'], note: '80 cm tall · red velvet coat · gift sack & present', img: 'img/big-santa-claus-doll-80cm-classic-red-velvet.jpg', gallery: ['img/big-santa-claus-doll-80cm-classic-red-velvet.jpg'], ltd: true },
-  { name: 'Big Santa Claus Doll 80 cm – Royal Red & Gold Santa with Silver Vest', stock: 3, kg: 3, size: '80 cm tall', price: 2500, was: 3200, mat: 'fabric', cats: ['santa', 'decoration', 'collectibles'], note: '80 cm tall · red & gold coat · silver sequin vest', img: 'img/big-santa-claus-doll-80cm-royal-red-gold.jpg', gallery: ['img/big-santa-claus-doll-80cm-royal-red-gold.jpg'], ltd: true },
-  { name: 'Big Santa Claus Doll 80 cm – White & Silver Snow Santa', stock: 3, kg: 3, size: '80 cm tall', price: 2650, was: 3200, mat: 'fabric', cats: ['santa', 'decoration', 'collectibles'], note: '80 cm tall · white & silver sequin coat · elegant white Christmas', img: 'img/big-santa-claus-doll-80cm-white-silver-snow.jpg', gallery: ['img/big-santa-claus-doll-80cm-white-silver-snow.jpg'], ltd: true },
-  { name: 'Vintage Santa Glowing Tree Scene', stock: 8, kg: 0.6, size: '5 x 6 inch', price: 650, mat: 'resin', cats: ['santa', 'trees', 'decoration'], note: '₹650 per piece · buy both for ₹1,250 · resin + ceramic, battery-operated LED', img: 'img/santa-scene-caroler.jpg', gallery: ['img/santa-scene-caroler.jpg', 'img/santa-scene-reindeer.jpg'],
+  { name: 'Snowman Cutlery Holder', code: 'KIT-03', stock: 0, kg: 0.8, price: 350, mat: 'ceramic', cats: ['snowman', 'decoration'], img: 'img/snowman-cutlery-holder.jpg' },
+  { name: 'Christmas Truck Tissue Holder', code: 'KIT-06', stock: 0, kg: 0.5, price: 250, mat: 'ceramic', cats: ['decoration'], img: 'img/christmas-truck-tissue-holder.jpg' },
+  { name: 'Penguin Christmas Mug', code: 'MUG-09', stock: 3, kg: 0.45, price: 400, mat: 'ceramic', cats: ['drinkware'], img: 'img/penguin-christmas-mug.jpg' },
+  { name: 'Olive House Candle Holder', code: 'HSE-14', stock: 11, kg: 0.4, price: 280, mat: 'ceramic', cats: ['houses', 'decoration'], img: 'img/olive-house-candle-holder.jpg', img2: 'img/olive-house-candle-holder-2.jpg' },
+  { name: 'Gingerbread Boy & Girl Mug Set with Gingerbread House', code: 'MUG-04', stock: 6, kg: 1.4, size: '2 mugs + 1 house', price: 999, mat: 'ceramic', cats: ['gingerbread', 'drinkware', 'decoration', 'giftsets'], note: 'Limited sets · boy mug, girl mug and iced gingerbread house', headline: true, img: 'img/gingerbread-mug-set.jpg' },
+  { name: 'Royal Nutcracker Guard, Set of 4', code: 'FIG-03', stock: 5, kg: 1.6, price: 1050, mat: 'wood', cats: ['nutcracker', 'collectibles', 'decoration'], note: 'Handmade pine wood · heavy quality · gold-finish details', royal: true, img: 'img/royal-nutcracker-set.jpg', gallery: ['img/royal-nutcracker-set.jpg', 'img/nutcracker-captain.jpg', 'img/nutcracker-king.jpg', 'img/nutcracker-guard.jpg', 'img/nutcracker-drummer.jpg'] },
+  { name: 'Royal Nutcracker Soldiers, Set of 6 – Handcrafted Pine Wood Christmas Nutcrackers', code: 'FIG-04', stock: 3, kg: 1.8, price: 1250, was: 1500, mat: 'wood', cats: ['nutcracker', 'collectibles', 'decoration', 'giftsets'], note: '₹1,250 for all 6 (₹209 each) · handcrafted pine wood · 6 different soldiers', img: 'img/royal-nutcracker-soldiers-set-of-6.jpg', gallery: ['img/royal-nutcracker-soldiers-set-of-6.jpg', 'img/royal-nutcracker-soldiers-set-of-6-shelf.jpg'] },
+  { name: 'Royal Premium Christmas Ornaments, Pack of 10 – Luxury Tree Baubles 6–10 cm', code: 'ORN-01', stock: 3, kg: 0.8, size: '6–10 cm each', price: 405, was: 550, mat: 'mixed', cats: ['ornaments', 'trees', 'decoration', 'giftsets'], note: '10 different designs · 6–10 cm each · best for 4–7 ft trees and above', img: 'img/royal-premium-christmas-ornaments-pack-of-10-tree.jpg', gallery: ['img/royal-premium-christmas-ornaments-pack-of-10-tree.jpg', 'img/royal-premium-christmas-ornaments-pack-of-10-box.jpg'] },
+  { name: 'Big Santa Claus Doll 80 cm – Classic Red Velvet Santa with Gift Sack', code: 'SAN-01', stock: 3, kg: 3, size: '80 cm tall', price: 2500, was: 3200, mat: 'fabric', cats: ['santa', 'decoration', 'collectibles'], note: '80 cm tall · red velvet coat · gift sack & present', img: 'img/big-santa-claus-doll-80cm-classic-red-velvet.jpg', gallery: ['img/big-santa-claus-doll-80cm-classic-red-velvet.jpg'], ltd: true },
+  { name: 'Big Santa Claus Doll 80 cm – Royal Red & Gold Santa with Silver Vest', code: 'SAN-02', stock: 3, kg: 3, size: '80 cm tall', price: 2500, was: 3200, mat: 'fabric', cats: ['santa', 'decoration', 'collectibles'], note: '80 cm tall · red & gold coat · silver sequin vest', img: 'img/big-santa-claus-doll-80cm-royal-red-gold.jpg', gallery: ['img/big-santa-claus-doll-80cm-royal-red-gold.jpg'], ltd: true },
+  { name: 'Big Santa Claus Doll 80 cm – White & Silver Snow Santa', code: 'SAN-03', stock: 3, kg: 3, size: '80 cm tall', price: 2650, was: 3200, mat: 'fabric', cats: ['santa', 'decoration', 'collectibles'], note: '80 cm tall · white & silver sequin coat · elegant white Christmas', img: 'img/big-santa-claus-doll-80cm-white-silver-snow.jpg', gallery: ['img/big-santa-claus-doll-80cm-white-silver-snow.jpg'], ltd: true },
+  { name: 'Vintage Santa Glowing Tree Scene', code: 'HSE-07', stock: 8, kg: 0.6, size: '5 x 6 inch', price: 650, mat: 'resin', cats: ['santa', 'trees', 'decoration'], note: '₹650 per piece · buy both for ₹1,250 · resin + ceramic, battery-operated LED', img: 'img/santa-scene-caroler.jpg', gallery: ['img/santa-scene-caroler.jpg', 'img/santa-scene-reindeer.jpg'],
     vkind: 'size', vlabel: 'Design',
     variants: [
       { name: 'Santa & Little Caroler', price: 650, kg: 0.6, img: 'img/santa-scene-caroler.jpg' },
       { name: 'Santa with Bell & Reindeer', price: 650, kg: 0.6, img: 'img/santa-scene-reindeer.jpg' },
       { name: 'Buy both · Set of 2', price: 1250, kg: 1.2, units: 2, img: 'img/santa-scene-caroler.jpg' }
     ] },
-  { name: 'Christmas Great Adventure Car Track Playset', stock: 6, kg: 1.4, size: '26.5 × 26.5 × 16.5 cm · ages 3+', price: 2150, mat: 'toy', cats: ['santa', 'giftsets'], note: 'Secret Santa gift 2026 for kids · 5 fun levels · ages 3+', img: 'img/xmas-adventure-track.jpg', gallery: ['img/xmas-adventure-track.jpg', 'img/xmas-adventure-track-details.jpg', 'img/xmas-adventure-track-levels.jpg'],
+  { name: 'Christmas Great Adventure Car Track Playset', code: 'TOY-01', stock: 6, kg: 1.4, size: '26.5 × 26.5 × 16.5 cm · ages 3+', price: 2150, mat: 'toy', cats: ['santa', 'giftsets'], note: 'Secret Santa gift 2026 for kids · 5 fun levels · ages 3+', img: 'img/xmas-adventure-track.jpg', gallery: ['img/xmas-adventure-track.jpg', 'img/xmas-adventure-track-details.jpg', 'img/xmas-adventure-track-levels.jpg'],
   },
-  { name: 'Winking Snowman Christmas Mug – Limited Edition', stock: 12, kg: 0.6, size: '350 ml', price: 450, mat: 'ceramic', cats: ['snowman', 'drinkware', 'giftsets'], note: '₹450 each · 2 for ₹800 · double ceramic', ltd: true, img: 'img/snowman-wink-mug.jpg', gallery: ['img/snowman-wink-mug.jpg', 'img/snowman-wink-mug-pair.jpg'],
+  { name: 'Winking Snowman Christmas Mug – Limited Edition', code: 'MUG-02', stock: 12, kg: 0.6, size: '350 ml', price: 450, mat: 'ceramic', cats: ['snowman', 'drinkware', 'giftsets'], note: '₹450 each · 2 for ₹800 · double ceramic', ltd: true, img: 'img/snowman-wink-mug.jpg', gallery: ['img/snowman-wink-mug.jpg', 'img/snowman-wink-mug-pair.jpg'],
     vkind: 'size', vlabel: 'Pack',
     variants: [
       { name: 'Single mug', price: 450, kg: 0.6, units: 1, img: 'img/snowman-wink-mug.jpg' },
       { name: 'Pair · 2 mugs', price: 800, was: 900, kg: 1.2, units: 2, img: 'img/snowman-wink-mug-pair.jpg' }
     ] },
-  { name: 'Pearl Ceramic Snowman & Santa Claus Figurine Set of 2 – 5 Inch', stock: 3, kg: 0.8, size: '12.5 cm each', price: 450, mat: 'ceramic', cats: ['santa', 'snowman', 'collectibles', 'decoration', 'giftsets'], note: '₹450 for the pair · pearl-studded quilted look', img: 'img/pearl-santa-snowman-pair.jpg', gallery: ['img/pearl-santa-snowman-pair.jpg', 'img/pearl-santa-snowman-marble.jpg', 'img/pearl-santa-snowman-candle.jpg', 'img/pearl-santa-snowman-side.jpg'] },
-  { name: 'Scandinavian Gnome Plush Toy with Flowers – Nordic Tomte Doll, 25 cm', stock: 6, kg: 0.3, price: 400, was: 650, mat: 'fabric', cats: ['gnomes', 'decoration', 'giftsets'], note: 'Soft plush · felt flowers & pearls · ₹400 each', img: 'img/gnome-plush-pair.jpg', gallery: ['img/gnome-plush-pair.jpg', 'img/gnome-plush-green.jpg', 'img/gnome-plush-pink.jpg'],
+  { name: 'Pearl Ceramic Snowman & Santa Claus Figurine Set of 2 – 5 Inch', code: 'FIG-01', stock: 3, kg: 0.8, size: '12.5 cm each', price: 450, mat: 'ceramic', cats: ['santa', 'snowman', 'collectibles', 'decoration', 'giftsets'], note: '₹450 for the pair · pearl-studded quilted look', img: 'img/pearl-santa-snowman-pair.jpg', gallery: ['img/pearl-santa-snowman-pair.jpg', 'img/pearl-santa-snowman-marble.jpg', 'img/pearl-santa-snowman-candle.jpg', 'img/pearl-santa-snowman-side.jpg'] },
+  { name: 'Scandinavian Gnome Plush Toy with Flowers – Nordic Tomte Doll, 25 cm', code: 'VAL-03', stock: 6, kg: 0.3, price: 400, was: 650, mat: 'fabric', cats: ['gnomes', 'decoration', 'giftsets'], note: 'Soft plush · felt flowers & pearls · ₹400 each', img: 'img/gnome-plush-pair.jpg', gallery: ['img/gnome-plush-pair.jpg', 'img/gnome-plush-green.jpg', 'img/gnome-plush-pink.jpg'],
     vkind: 'size', vlabel: 'Colour',
     variants: [
       { name: 'Sage Green', price: 400, was: 650, stock: 3, kg: 0.3, img: 'img/gnome-plush-green.jpg' },
       { name: 'Blush Pink', price: 400, was: 650, stock: 3, kg: 0.3, img: 'img/gnome-plush-pink.jpg' }
     ] },
-  { name: 'Christmas 3D Ceramic Mugs – Santa, Snowman, Penguin & Gingerbread', stock: 30, kg: 0.5, price: 480, was: 600, mat: 'ceramic', cats: ['santa', 'snowman', 'gingerbread', 'drinkware', 'giftsets'], note: '10 hand-painted designs · ₹480 each (was ₹600)', parade: true, img: 'img/mug3d-tophat-snowman.jpg', gallery: ['img/mug3d-tophat-snowman.jpg', 'img/mug3d-tophat-snowman-2.jpg', 'img/mug3d-striped-santa.jpg', 'img/mug3d-happy-snowman.jpg', 'img/mug3d-surprise-snowman.jpg', 'img/mug3d-holly-santa-belly.jpg', 'img/mug3d-cosy-penguin.jpg', 'img/mug3d-holly-santa-face.jpg', 'img/mug3d-gingerbread-heart.jpg', 'img/mug3d-smiling-santa-face.jpg', 'img/mug3d-jolly-santa-belly.jpg'],
+  { name: 'Christmas 3D Ceramic Mugs – Santa, Snowman, Penguin & Gingerbread', code: 'MUG-01', stock: 30, kg: 0.5, price: 480, was: 600, mat: 'ceramic', cats: ['santa', 'snowman', 'gingerbread', 'drinkware', 'giftsets'], note: '10 hand-painted designs · ₹480 each (was ₹600)', parade: true, img: 'img/mug3d-tophat-snowman.jpg', gallery: ['img/mug3d-tophat-snowman.jpg', 'img/mug3d-tophat-snowman-2.jpg', 'img/mug3d-striped-santa.jpg', 'img/mug3d-happy-snowman.jpg', 'img/mug3d-surprise-snowman.jpg', 'img/mug3d-holly-santa-belly.jpg', 'img/mug3d-cosy-penguin.jpg', 'img/mug3d-holly-santa-face.jpg', 'img/mug3d-gingerbread-heart.jpg', 'img/mug3d-smiling-santa-face.jpg', 'img/mug3d-jolly-santa-belly.jpg'],
     vkind: 'size', vlabel: 'Design',
     variants: [
       { name: 'Top-Hat Snowman', price: 480, was: 600, stock: 3, kg: 0.5, img: 'img/mug3d-tophat-snowman.jpg' },
@@ -2368,20 +2369,20 @@ const PRODUCTS = [
       { name: 'Smiling Santa Face', price: 500, was: 600, stock: 3, kg: 0.5, img: 'img/mug3d-smiling-santa-face.jpg' },
       { name: 'Jolly Santa Belly', price: 480, was: 600, stock: 3, kg: 0.5, img: 'img/mug3d-jolly-santa-belly.jpg' }
     ] },
-  { name: 'Gnome & Snowman Christmas Mugs', stock: 10, kg: 0.5, price: 300, was: 350, mat: 'ceramic', cats: ['gnomes', 'snowman', 'drinkware', 'giftsets'], note: 'Offer ₹300 each (was ₹350) · glossy hand-painted ceramic', img: 'img/gnome-mug.jpg', gallery: ['img/gnome-mug.jpg', 'img/snowman-mug.jpg'],
+  { name: 'Gnome & Snowman Christmas Mugs', code: 'MUG-05', stock: 10, kg: 0.5, price: 300, was: 350, mat: 'ceramic', cats: ['gnomes', 'snowman', 'drinkware', 'giftsets'], note: 'Offer ₹300 each (was ₹350) · glossy hand-painted ceramic', img: 'img/gnome-mug.jpg', gallery: ['img/gnome-mug.jpg', 'img/snowman-mug.jpg'],
     vkind: 'size', vlabel: 'Design',
     variants: [
       { name: 'Cosy Red Gnome Mug', price: 300, kg: 0.5, img: 'img/gnome-mug.jpg' },
       { name: 'Jolly Snowman Mug', price: 300, kg: 0.5, img: 'img/snowman-mug.jpg' }
     ] },
-  { name: 'Hootie the Christmas Owl LED Candle Holder', stock: 8, kg: 0.7, price: 380, mat: 'ceramic', cats: ['decoration', 'collectibles'], note: 'LED tea light included · glows with stars, moons & snowflakes', img: 'img/hootie-owl-glow.jpg', gallery: ['img/hootie-owl-glow.jpg', 'img/hootie-owl.jpg'],
+  { name: 'Hootie the Christmas Owl LED Candle Holder', code: 'VAL-04', stock: 8, kg: 0.7, price: 380, mat: 'ceramic', cats: ['decoration', 'collectibles'], note: 'LED tea light included · glows with stars, moons & snowflakes', img: 'img/hootie-owl-glow.jpg', gallery: ['img/hootie-owl-glow.jpg', 'img/hootie-owl.jpg'],
     vkind: 'size', vlabel: 'Size',
     variants: [
       { name: '5 inch', price: 380, kg: 0.6, img: 'img/hootie-owl-glow.jpg' },
       { name: '6 inch', price: 430, kg: 0.8, img: 'img/hootie-owl.jpg' }
     ] },
-  { name: 'Gnome Couple Ceramic Set', stock: 6, kg: 1.2, size: '17 cm', price: 850, was: 930, mat: 'ceramic', cats: ['gnomes', 'decoration', 'giftsets'], note: 'Offer price · save ₹80 · Mr. Red & Mrs. Daisy on a ceramic tray', img: 'img/gnome-couple.jpg', gallery: ['img/gnome-couple.jpg', 'img/gnome-couple-front.jpg'] },
-  { name: 'Secret Santa Duffle Bag for Kids', stock: 20, kg: 0.3, size: '30 × 18 cm', price: 190, was: 250, mat: 'fabric', cats: ['santa', 'snowman', 'giftsets'], note: 'Handles + shoulder strap · bulk price for 10+', autoplay: true, img: 'img/duffle-santa-sunset.jpg', gallery: ['img/duffle-santa-sunset.jpg', 'img/duffle-santa-rudolph.jpg', 'img/duffle-midnight-blue.jpg', 'img/duffle-jingle-santa.jpg'],
+  { name: 'Gnome Couple Ceramic Set', code: 'VAL-02', stock: 6, kg: 1.2, size: '17 cm', price: 850, was: 930, mat: 'ceramic', cats: ['gnomes', 'decoration', 'giftsets'], note: 'Offer price · save ₹80 · Mr. Red & Mrs. Daisy on a ceramic tray', img: 'img/gnome-couple.jpg', gallery: ['img/gnome-couple.jpg', 'img/gnome-couple-front.jpg'] },
+  { name: 'Secret Santa Duffle Bag for Kids', code: 'TOY-04', stock: 20, kg: 0.3, size: '30 × 18 cm', price: 190, was: 250, mat: 'fabric', cats: ['santa', 'snowman', 'giftsets'], note: 'Handles + shoulder strap · bulk price for 10+', autoplay: true, img: 'img/duffle-santa-sunset.jpg', gallery: ['img/duffle-santa-sunset.jpg', 'img/duffle-santa-rudolph.jpg', 'img/duffle-midnight-blue.jpg', 'img/duffle-jingle-santa.jpg'],
     vkind: 'size', vlabel: 'Design',
     variants: [
       { name: 'Santa Sunset', price: 190, kg: 0.3, img: 'img/duffle-santa-sunset.jpg' },
@@ -2389,24 +2390,24 @@ const PRODUCTS = [
       { name: 'Midnight Blue Santa & Elves', price: 190, kg: 0.3, img: 'img/duffle-midnight-blue.jpg' },
       { name: 'Jingle Bell Santa', price: 190, kg: 0.3, img: 'img/duffle-jingle-santa.jpg' }
     ] },
-  { name: 'Tree-Hug Santa & Snowman LED Figurine', stock: 10, kg: 0.6, price: 650, mat: 'ceramic', cats: ['santa', 'snowman', 'trees', 'decoration'], note: 'Glossy ceramic · stars glow with LED', img: 'img/treehug-pair.jpg', gallery: ['img/treehug-pair.jpg', 'img/treehug-snowman.jpg', 'img/treehug-santa.jpg'],
+  { name: 'Tree-Hug Santa & Snowman LED Figurine', code: 'HSE-06', stock: 10, kg: 0.6, price: 650, mat: 'ceramic', cats: ['santa', 'snowman', 'trees', 'decoration'], note: 'Glossy ceramic · stars glow with LED', img: 'img/treehug-pair.jpg', gallery: ['img/treehug-pair.jpg', 'img/treehug-snowman.jpg', 'img/treehug-santa.jpg'],
     vkind: 'size', vlabel: 'Choose',
     variants: [
       { name: 'Snowman Tree-Hug', price: 650, kg: 0.6, img: 'img/treehug-snowman.jpg' },
       { name: 'Santa Tree-Hug', price: 650, kg: 0.6, img: 'img/treehug-santa.jpg' },
       { name: 'Both · Santa + Snowman', price: 1300, kg: 1.2, units: 2, img: 'img/treehug-pair.jpg' }
     ] },
-  { name: 'Christmas Tree Ceramic Twin Mugs, Set of 2', stock: 10, kg: 0.7, size: '180 ml each', price: 425, mat: 'ceramic', cats: ['drinkware', 'trees', 'giftsets'], note: '₹425 for the pair · raised 3D tree & snow-dot glaze', img: 'img/tree-twin-mugs.jpg', gallery: ['img/tree-twin-mugs.jpg', 'img/tree-twin-mugs-table.jpg'] },
-  { name: 'White Ceramic Christmas Cottage Candle House', stock: 12, kg: 0.5, size: '5 inch', price: 250, mat: 'ceramic', cats: ['houses', 'decoration'], note: '₹250 each · use an LED or wax tealight', img: 'img/white-cottage-house.jpg' },
-  { name: 'Nordic Gnome Lamp & Silver Snowman Ceramic Set', stock: 8, kg: 0.6, price: 250, mat: 'ceramic', cats: ['gnomes', 'snowman', 'decoration', 'giftsets'], note: 'Combo ₹500 · save ₹50 · gnome glows', img: 'img/gnome-lamp-snowman-glow.jpg', gallery: ['img/gnome-lamp-snowman-glow.jpg', 'img/gnome-lamp-snowman.jpg'],
+  { name: 'Christmas Tree Ceramic Twin Mugs, Set of 2', code: 'MUG-03', stock: 10, kg: 0.7, size: '180 ml each', price: 425, mat: 'ceramic', cats: ['drinkware', 'trees', 'giftsets'], note: '₹425 for the pair · raised 3D tree & snow-dot glaze', img: 'img/tree-twin-mugs.jpg', gallery: ['img/tree-twin-mugs.jpg', 'img/tree-twin-mugs-table.jpg'] },
+  { name: 'White Ceramic Christmas Cottage Candle House', code: 'HSE-04', stock: 12, kg: 0.5, size: '5 inch', price: 250, mat: 'ceramic', cats: ['houses', 'decoration'], note: '₹250 each · use an LED or wax tealight', img: 'img/white-cottage-house.jpg' },
+  { name: 'Nordic Gnome Lamp & Silver Snowman Ceramic Set', code: 'FIG-02', stock: 8, kg: 0.6, price: 250, mat: 'ceramic', cats: ['gnomes', 'snowman', 'decoration', 'giftsets'], note: 'Combo ₹500 · save ₹50 · gnome glows', img: 'img/gnome-lamp-snowman-glow.jpg', gallery: ['img/gnome-lamp-snowman-glow.jpg', 'img/gnome-lamp-snowman.jpg'],
     vkind: 'size', vlabel: 'Choose',
     variants: [
       { name: 'Tall Gnome Lamp', price: 250, kg: 0.5, img: 'img/gnome-lamp-snowman-glow.jpg' },
       { name: 'Gentleman Hat Snowman', price: 300, kg: 0.6, img: 'img/gnome-lamp-snowman.jpg' },
       { name: 'Combo · both (save ₹50)', price: 500, kg: 1.1, units: 2, img: 'img/gnome-lamp-snowman-glow.jpg' }
     ] },
-  { name: 'Nordic Noël Reindeer & Winterlight Cottage Set', stock: 8, kg: 0.8, price: 465, mat: 'ceramic', cats: ['houses', 'decoration', 'giftsets'], note: 'Reindeer in a Santa hat + glowing cottage', img: 'img/noel-reindeer-cottage.jpg' },
-  { name: 'Santa Christmas Snow Globe with LED Light, 4 Inch', stock: 12, kg: 0.5, price: 320, mat: 'resin', cats: ['santa', 'collectibles', 'decoration', 'giftsets'], note: '₹320 each · LED light · shake for snow', autoplay: true, img: 'img/snowglobe-pair-1.jpg', gallery: ['img/snowglobe-pair-1.jpg', 'img/snowglobe-pair-2.jpg', 'img/snowglobe-reindeer.jpg', 'img/snowglobe-tree.jpg', 'img/snowglobe-sack.jpg', 'img/snowglobe-gift.jpg'],
+  { name: 'Nordic Noël Reindeer & Winterlight Cottage Set', code: 'HSE-05', stock: 8, kg: 0.8, price: 465, mat: 'ceramic', cats: ['houses', 'decoration', 'giftsets'], note: 'Reindeer in a Santa hat + glowing cottage', img: 'img/noel-reindeer-cottage.jpg' },
+  { name: 'Santa Christmas Snow Globe with LED Light, 4 Inch', code: 'HSE-03', stock: 12, kg: 0.5, price: 320, mat: 'resin', cats: ['santa', 'collectibles', 'decoration', 'giftsets'], note: '₹320 each · LED light · shake for snow', autoplay: true, img: 'img/snowglobe-pair-1.jpg', gallery: ['img/snowglobe-pair-1.jpg', 'img/snowglobe-pair-2.jpg', 'img/snowglobe-reindeer.jpg', 'img/snowglobe-tree.jpg', 'img/snowglobe-sack.jpg', 'img/snowglobe-gift.jpg'],
     vkind: 'size', vlabel: 'Design',
     variants: [
       { name: 'Santa & Reindeer', price: 320, kg: 0.5, img: 'img/snowglobe-reindeer.jpg' },
@@ -2414,17 +2415,17 @@ const PRODUCTS = [
       { name: 'Santa with Gift Sack', price: 320, kg: 0.5, img: 'img/snowglobe-sack.jpg' },
       { name: 'Santa with Presents', price: 320, kg: 0.5, img: 'img/snowglobe-gift.jpg' }
     ] },
-  { name: 'Santa Christmas Ceramic Bowl Set of 2', stock: 8, kg: 1.0, size: '14 cm', price: 750, mat: 'ceramic', cats: ['treats', 'santa', 'giftsets'], note: '₹750 for 2 · embossed Santa face', img: 'img/santa-bowls-pair.jpg', gallery: ['img/santa-bowls-pair.jpg', 'img/santa-bowl-closeup.jpg'] },
-  { name: 'Gingerbread Cutlery Holder', stock: 9, kg: 1.0, price: 650, mat: 'ceramic', cats: ['gingerbread', 'decoration'], img: 'img/gingerbread-cutlery-holder.jpg' },
-  { name: 'European Colony Christmas Houses, Set of 2', stock: 9, kg: 1.0, price: 450, was: 550, mat: 'ceramic', cats: ['houses', 'decoration'], note: 'Offer price · save ₹100', img: 'img/european-colony-houses.jpg' },
-  { name: 'Snowman & Santa Claus Sitters, Big Size', stock: 10, kg: 1.2, price: 680, mat: 'resin', cats: ['snowman', 'santa', 'collectibles'], img: 'img/snowman-santa-sitters.jpg' },
-  { name: 'Mini Christmas Collectible Buddies, Pack of 5', stock: 8, kg: 0.4, size: '8 cm tall', price: 600, mat: 'resin', cats: ['elf', 'snowman', 'collectibles', 'decoration'], note: '5 cute characters', spotlight: true, img: 'img/mini-buddies-v2.jpg', img2: 'img/mini-buddies-wide-v2.jpg' },
-  { name: 'Premium Christmas Charm Spoon & Fork Gift Set, 4 pcs (Big Charms)', stock: 8, kg: 0.6, price: 470, mat: 'steel', cats: ['giftsets', 'santa', 'snowman'], note: 'Big premium charms · Gift box', img: 'img/charm-set-4-premium.jpg' },
-  { name: 'Christmas Charm Spoon & Fork Gift Set, 6 pcs', stock: 8, kg: 0.5, price: 450, mat: 'steel', cats: ['giftsets', 'santa', 'snowman'], note: '6 charms · Gift box', img: 'img/charm-set-6.jpg' },
-  { name: 'Christmas Charm Spoon & Fork Gift Set, 4 pcs', stock: 10, kg: 0.35, price: 330, mat: 'steel', cats: ['giftsets', 'santa', 'snowman'], note: '4 charms · Gift box', img: 'img/charm-set-4.jpg' },
-  { name: 'Big Charm Christmas Spoon & Fork Gift Box, 2 pcs', stock: 10, kg: 0.3, price: 250, mat: 'steel', cats: ['giftsets', 'santa', 'snowman'], note: 'Big charms · Gift box', img: 'img/charm-set-2-big.jpg' },
-  { name: 'Christmas Charm Spoon & Fork Gift Box, 2 pcs', stock: 12, kg: 0.2, price: 160, mat: 'steel', cats: ['giftsets', 'santa', 'snowman'], note: 'Budget gift · Gift box', img: 'img/charm-set-2.jpg' },
-  { name: 'Handcrafted Gingerbread Village LED House', stock: 12, kg: 0.3, size: '3 inch', price: 300, mat: 'ceramic', cats: ['houses', 'gingerbread', 'decoration', 'collectibles'], note: 'Light inside · 4 designs', img: 'img/gb-house-set4.jpg', img2: 'img/gb-house-castle.jpg',
+  { name: 'Santa Christmas Ceramic Bowl Set of 2', code: 'KIT-01', stock: 8, kg: 1.0, size: '14 cm', price: 750, mat: 'ceramic', cats: ['treats', 'santa', 'giftsets'], note: '₹750 for 2 · embossed Santa face', img: 'img/santa-bowls-pair.jpg', gallery: ['img/santa-bowls-pair.jpg', 'img/santa-bowl-closeup.jpg'] },
+  { name: 'Gingerbread Cutlery Holder', code: 'KIT-02', stock: 9, kg: 1.0, price: 650, mat: 'ceramic', cats: ['gingerbread', 'decoration'], img: 'img/gingerbread-cutlery-holder.jpg' },
+  { name: 'European Colony Christmas Houses, Set of 2', code: 'HSE-13', stock: 9, kg: 1.0, price: 450, was: 550, mat: 'ceramic', cats: ['houses', 'decoration'], note: 'Offer price · save ₹100', img: 'img/european-colony-houses.jpg' },
+  { name: 'Snowman & Santa Claus Sitters, Big Size', code: 'FIG-06', stock: 10, kg: 1.2, price: 680, mat: 'resin', cats: ['snowman', 'santa', 'collectibles'], img: 'img/snowman-santa-sitters.jpg' },
+  { name: 'Mini Christmas Collectible Buddies, Pack of 5', code: 'TOY-03', stock: 8, kg: 0.4, size: '8 cm tall', price: 600, mat: 'resin', cats: ['elf', 'snowman', 'collectibles', 'decoration'], note: '5 cute characters', spotlight: true, img: 'img/mini-buddies-v2.jpg', img2: 'img/mini-buddies-wide-v2.jpg' },
+  { name: 'Premium Christmas Charm Spoon & Fork Gift Set, 4 pcs (Big Charms)', code: 'SPN-01', stock: 8, kg: 0.6, price: 470, mat: 'steel', cats: ['giftsets', 'santa', 'snowman'], note: 'Big premium charms · Gift box', img: 'img/charm-set-4-premium.jpg' },
+  { name: 'Christmas Charm Spoon & Fork Gift Set, 6 pcs', code: 'SPN-02', stock: 8, kg: 0.5, price: 450, mat: 'steel', cats: ['giftsets', 'santa', 'snowman'], note: '6 charms · Gift box', img: 'img/charm-set-6.jpg' },
+  { name: 'Christmas Charm Spoon & Fork Gift Set, 4 pcs', code: 'SPN-03', stock: 10, kg: 0.35, price: 330, mat: 'steel', cats: ['giftsets', 'santa', 'snowman'], note: '4 charms · Gift box', img: 'img/charm-set-4.jpg' },
+  { name: 'Big Charm Christmas Spoon & Fork Gift Box, 2 pcs', code: 'RTG-02', stock: 10, kg: 0.3, price: 250, mat: 'steel', cats: ['giftsets', 'santa', 'snowman'], note: 'Big charms · Gift box', img: 'img/charm-set-2-big.jpg' },
+  { name: 'Christmas Charm Spoon & Fork Gift Box, 2 pcs', code: 'RTG-01', stock: 12, kg: 0.2, price: 160, mat: 'steel', cats: ['giftsets', 'santa', 'snowman'], note: 'Budget gift · Gift box', img: 'img/charm-set-2.jpg' },
+  { name: 'Handcrafted Gingerbread Village LED House', code: 'HSE-08', stock: 12, kg: 0.3, size: '3 inch', price: 300, mat: 'ceramic', cats: ['houses', 'gingerbread', 'decoration', 'collectibles'], note: 'Light inside · 4 designs', img: 'img/gb-house-set4.jpg', img2: 'img/gb-house-castle.jpg',
     vkind: 'size', vlabel: 'Design',
     variants: [
       { name: 'Set of all 4', price: 1000, kg: 1.2, units: 4, img: 'img/gb-house-set4.jpg' },
@@ -2433,7 +2434,7 @@ const PRODUCTS = [
       { name: 'Gingerbread Cottage', price: 300, kg: 0.3, units: 1, img: 'img/gb-house-cone.jpg' },
       { name: 'Sweet Shop', price: 300, kg: 0.3, units: 1, img: 'img/gb-house-cottage.jpg' }
     ] },
-  { name: 'Pine Wood LED Christmas House Ornament', stock: 16, kg: 0.15, size: '4 inch', price: 150, mat: 'wood', cats: ['houses', 'ornaments', 'decoration'], note: 'LED candle inside · hang or stand', img: 'img/pine-house-all.jpg', gallery: ['img/pine-house-all.jpg', 'img/pine-house-santa-star.jpg', 'img/pine-house-snowman-gift.jpg', 'img/pine-house-gnome.jpg', 'img/pine-house-snowman-cottage.jpg'],
+  { name: 'Pine Wood LED Christmas House Ornament', code: 'ORN-02', stock: 16, kg: 0.15, size: '4 inch', price: 150, mat: 'wood', cats: ['houses', 'ornaments', 'decoration'], note: 'LED candle inside · hang or stand', img: 'img/pine-house-all.jpg', gallery: ['img/pine-house-all.jpg', 'img/pine-house-santa-star.jpg', 'img/pine-house-snowman-gift.jpg', 'img/pine-house-gnome.jpg', 'img/pine-house-snowman-cottage.jpg'],
     vkind: 'size', vlabel: 'Design',
     variants: [
       { name: 'Santa Starlight Cabin', price: 150, kg: 0.15, img: 'img/pine-house-santa-star.jpg' },
@@ -2442,76 +2443,76 @@ const PRODUCTS = [
       { name: 'Snowman Village Cottage', price: 150, kg: 0.15, img: 'img/pine-house-snowman-cottage.jpg' },
       { name: 'Set of all 4', price: 600, kg: 0.6, units: 4, img: 'img/pine-house-all.jpg' }
     ] },
-  { name: 'Wooden Christmas Train Tabletop Décor', stock: 10, kg: 0.45, size: '20–25 cm', price: 324, was: 360, mat: 'wood', cats: ['decoration', 'collectibles', 'santa', 'snowman'], note: 'Christmas offer · 10% off every train · 3 designs', img: 'img/train-wooden-merry.jpg', gallery: ['img/train-wooden-merry.jpg', 'img/train-collection.jpg', 'img/train-little-christmas.jpg', 'img/train-santa-parade.jpg'],
+  { name: 'Wooden Christmas Train Tabletop Décor', code: 'TOY-02', stock: 10, kg: 0.45, size: '20–25 cm', price: 324, was: 360, mat: 'wood', cats: ['decoration', 'collectibles', 'santa', 'snowman'], note: 'Christmas offer · 10% off every train · 3 designs', img: 'img/train-wooden-merry.jpg', gallery: ['img/train-wooden-merry.jpg', 'img/train-collection.jpg', 'img/train-little-christmas.jpg', 'img/train-santa-parade.jpg'],
     vkind: 'size', vlabel: 'Design',
     variants: [
       { name: 'Wooden Merry Train · 25 cm', price: 522, was: 580, kg: 0.45, img: 'img/train-wooden-merry.jpg' },
       { name: 'Little Christmas Gift Train · 20 cm', price: 333, was: 370, kg: 0.35, img: 'img/train-little-christmas.jpg' },
       { name: 'Santa Parade Train · 20 cm', price: 324, was: 360, kg: 0.35, img: 'img/train-santa-parade.jpg' }
     ] },
-  { name: 'Christmas LED Curtain Lights, 5 Stars + 5 Charms', stock: 10, kg: 0.4, size: '3 m long', price: 750, mat: 'lights', cats: ['decoration', 'santa', 'trees'], note: '10 glowing pieces · 3 designs', img: 'img/curtain-santa.jpg', gallery: ['img/curtain-santa.jpg', 'img/curtain-tree.jpg', 'img/curtain-star.jpg'],
+  { name: 'Christmas LED Curtain Lights, 5 Stars + 5 Charms', code: 'HSE-15', stock: 10, kg: 0.4, size: '3 m long', price: 750, mat: 'lights', cats: ['decoration', 'santa', 'trees'], note: '10 glowing pieces · 3 designs', img: 'img/curtain-santa.jpg', gallery: ['img/curtain-santa.jpg', 'img/curtain-tree.jpg', 'img/curtain-star.jpg'],
     vkind: 'size', vlabel: 'Charm design',
     variants: [
       { name: 'Santa Claus', price: 750, kg: 0.4, img: 'img/curtain-santa.jpg' },
       { name: 'Christmas Tree', price: 750, kg: 0.4, img: 'img/curtain-tree.jpg' },
       { name: 'Red Star', price: 750, kg: 0.4, img: 'img/curtain-star.jpg' }
     ] },
-  { name: 'Nordic Scandinavian Ceramic Cottage House', stock: 8, kg: 0.45, price: 350, mat: 'ceramic', cats: ['houses', 'decoration'], note: 'Glows with a tealight', img: 'img/nordic-cottage-1.jpg', gallery: ['img/nordic-cottage-2.jpg', 'img/nordic-cottage-3.jpg'] },
-  { name: 'Nordic Reindeer LED Ceramic Christmas House', stock: 5, kg: 0.45, price: 330, mat: 'ceramic', cats: ['houses', 'decoration'], note: 'LED light inside', img: 'img/nordic-reindeer-led-house.jpg', img2: 'img/nordic-reindeer-led-house-2.jpg' },
-  { name: 'Santa Secret Cookie Pocket Mug', stock: 5, kg: 0.5, price: 400, mat: 'ceramic', cats: ['santa', 'drinkware', 'treats'], note: 'Hidden cookie pocket', img: 'img/santa-cookie-pocket-mug.jpg', img2: 'img/santa-cookie-pocket-mug-2.jpg' },
-  { name: 'Jolly Penguin Ceramic Planter – Santa Hat Christmas Tabletop Décor', stock: 0, kg: 0.7, size: '6 inch', price: 350, mat: 'ceramic', cats: ['decoration', 'collectibles'], note: 'Planter for a mini tree or plant', img: 'img/jolly-penguin-planter.jpg', img2: 'img/jolly-penguin-planter-2.jpg' },
-  { name: 'Burgundy Brick European Christmas House', stock: 10, kg: 0.45, price: 350, mat: 'ceramic', cats: ['houses', 'decoration'], note: 'Tealight candle holder', img: 'img/brick-house-pair.jpg', img2: 'img/brick-house-tealight.jpg',
+  { name: 'Nordic Scandinavian Ceramic Cottage House', code: 'HSE-09', stock: 8, kg: 0.45, price: 350, mat: 'ceramic', cats: ['houses', 'decoration'], note: 'Glows with a tealight', img: 'img/nordic-cottage-1.jpg', gallery: ['img/nordic-cottage-2.jpg', 'img/nordic-cottage-3.jpg'] },
+  { name: 'Nordic Reindeer LED Ceramic Christmas House', code: 'HSE-10', stock: 5, kg: 0.45, price: 330, mat: 'ceramic', cats: ['houses', 'decoration'], note: 'LED light inside', img: 'img/nordic-reindeer-led-house.jpg', img2: 'img/nordic-reindeer-led-house-2.jpg' },
+  { name: 'Santa Secret Cookie Pocket Mug', code: 'MUG-06', stock: 5, kg: 0.5, price: 400, mat: 'ceramic', cats: ['santa', 'drinkware', 'treats'], note: 'Hidden cookie pocket', img: 'img/santa-cookie-pocket-mug.jpg', img2: 'img/santa-cookie-pocket-mug-2.jpg' },
+  { name: 'Jolly Penguin Ceramic Planter – Santa Hat Christmas Tabletop Décor', code: 'KIT-07', stock: 0, kg: 0.7, size: '6 inch', price: 350, mat: 'ceramic', cats: ['decoration', 'collectibles'], note: 'Planter for a mini tree or plant', img: 'img/jolly-penguin-planter.jpg', img2: 'img/jolly-penguin-planter-2.jpg' },
+  { name: 'Burgundy Brick European Christmas House', code: 'HSE-12', stock: 10, kg: 0.45, price: 350, mat: 'ceramic', cats: ['houses', 'decoration'], note: 'Tealight candle holder', img: 'img/brick-house-pair.jpg', img2: 'img/brick-house-tealight.jpg',
     vkind: 'size', vlabel: 'Pack',
     variants: [
       { name: 'Single', price: 350, kg: 0.45, units: 1, img: 'img/brick-house-single.jpg' },
       { name: 'Set of 2', price: 600, kg: 0.9, units: 2, img: 'img/brick-house-pair.jpg' }
     ] },
-  { name: 'Surprise Tree Christmas Gnome', stock: 5, kg: 0.25, price: 250, mat: 'resin', cats: ['gnomes', 'trees', 'collectibles', 'decoration'], note: 'Surprise inside', img: 'img/surprise-tree-gnome.jpg', img2: 'img/surprise-tree-gnome-sizes.jpg',
+  { name: 'Surprise Tree Christmas Gnome', code: 'FIG-05', stock: 5, kg: 0.25, price: 250, mat: 'resin', cats: ['gnomes', 'trees', 'collectibles', 'decoration'], note: 'Surprise inside', img: 'img/surprise-tree-gnome.jpg', img2: 'img/surprise-tree-gnome-sizes.jpg',
     vkind: 'size',
     variants: [
       { name: '4 inch', price: 250, kg: 0.25 },
       { name: '5 inch', price: 330, kg: 0.35 }
     ] },
-  { name: 'Santa & Snowman Glowing Christmas Houses, Set of 2', stock: 5, kg: 0.8, size: '4 inch', price: 700, mat: 'ceramic', cats: ['houses', 'santa', 'snowman', 'decoration'], note: 'Warm light inside', img: 'img/santa-snowman-glow-houses.jpg' },
-  { name: 'Rustic Star Christmas Jug', stock: 10, kg: 0.5, size: '350 ml', price: 400, mat: 'ceramic', cats: ['drinkware', 'decoration'], img: 'img/rustic-star-christmas-jug.jpg' },
-  { name: 'Cute Capybara Mug – Ceramic Capybara Cup', slug: 'capybara-christmas-cup', stock: 4, kg: 0.4, size: '250 ml', price: 350, was: 380, mat: 'ceramic', cats: ['drinkware', 'collectibles'], note: 'Sleepy smiling capybara face · glossy orange ceramic · coffee, chai or cocoa', img: 'img/capybara-christmas-cup.jpg' },
-  { name: 'Santa Ceramic Mug', stock: 0, kg: 0.4, size: '280 ml', price: 330, mat: 'ceramic', cats: ['santa', 'drinkware'], img: 'img/santa-ceramic-mug.jpg' },
-  { name: 'Heavenly Wings Christmas Nativity Lamp', stock: 9, kg: 0.6, size: '15 cm', price: 900, mat: 'resin', cats: ['nativity', 'collectibles', 'decoration'], img: 'img/heavenly-wings-nativity-lamp.jpg' },
-  { name: 'Resin Gingerbread Cookie Holder', stock: 3, kg: 0.5, size: '6 inch', price: 420, mat: 'resin', cats: ['gingerbread', 'treats'], img: 'img/resin-gingerbread-cookie-holder.jpg' },
-  { name: 'Santa Claus & Xmas Tree Cookie Holder', stock: 12, kg: 0.6, size: '6 inch', price: 480, mat: 'resin', cats: ['santa', 'trees', 'treats'], img: 'img/santa-tree-cookie-holder.jpg' },
-  { name: 'Christmas Season Printed Steel Bottle', stock: 11, kg: 0.3, price: 380, mat: 'steel', cats: ['santa', 'drinkware'], img: 'img/steel-bottle-red.jpg',
+  { name: 'Santa & Snowman Glowing Christmas Houses, Set of 2', code: 'HSE-11', stock: 5, kg: 0.8, size: '4 inch', price: 700, mat: 'ceramic', cats: ['houses', 'santa', 'snowman', 'decoration'], note: 'Warm light inside', img: 'img/santa-snowman-glow-houses.jpg' },
+  { name: 'Rustic Star Christmas Jug', code: 'MUG-10', stock: 10, kg: 0.5, size: '350 ml', price: 400, mat: 'ceramic', cats: ['drinkware', 'decoration'], img: 'img/rustic-star-christmas-jug.jpg' },
+  { name: 'Cute Capybara Mug – Ceramic Capybara Cup', code: 'MUG-07', slug: 'capybara-christmas-cup', stock: 4, kg: 0.4, size: '250 ml', price: 350, was: 380, mat: 'ceramic', cats: ['drinkware', 'collectibles'], note: 'Sleepy smiling capybara face · glossy orange ceramic · coffee, chai or cocoa', img: 'img/capybara-christmas-cup.jpg' },
+  { name: 'Santa Ceramic Mug', code: 'MUG-08', stock: 0, kg: 0.4, size: '280 ml', price: 330, mat: 'ceramic', cats: ['santa', 'drinkware'], img: 'img/santa-ceramic-mug.jpg' },
+  { name: 'Heavenly Wings Christmas Nativity Lamp', code: 'HSE-16', stock: 9, kg: 0.6, size: '15 cm', price: 900, mat: 'resin', cats: ['nativity', 'collectibles', 'decoration'], img: 'img/heavenly-wings-nativity-lamp.jpg' },
+  { name: 'Resin Gingerbread Cookie Holder', code: 'KIT-04', stock: 3, kg: 0.5, size: '6 inch', price: 420, mat: 'resin', cats: ['gingerbread', 'treats'], img: 'img/resin-gingerbread-cookie-holder.jpg' },
+  { name: 'Santa Claus & Xmas Tree Cookie Holder', code: 'KIT-05', stock: 12, kg: 0.6, size: '6 inch', price: 480, mat: 'resin', cats: ['santa', 'trees', 'treats'], img: 'img/santa-tree-cookie-holder.jpg' },
+  { name: 'Christmas Season Printed Steel Bottle', code: 'RTG-04', stock: 11, kg: 0.3, price: 380, mat: 'steel', cats: ['santa', 'drinkware'], img: 'img/steel-bottle-red.jpg',
     variants: [
       { name: 'Red', color: '#d7263d', img: 'img/steel-bottle-red.jpg' },
       { name: 'Sky blue', color: '#7cc7ea', img: 'img/steel-bottle-blue.jpg' },
       { name: 'Pink', color: '#f39ac4', img: 'img/steel-bottle-pink.jpg' }
     ] },
-  { name: 'Christmas Soy Wax Tin Candles – Santa, Snowman & Tree Print', stock: 60, kg: 0.4, price: 500, mat: 'wax', cats: ['santa', 'snowman', 'trees', 'decoration', 'giftsets'], note: 'Cute tiny tin candles · 4 designs · from ₹92 each', img: 'img/tin-candles-warm.jpg', gallery: ['img/tin-candles-warm.jpg', 'img/tin-candles-top.jpg', 'img/tin-candles-lit.jpg', 'img/tin-candles-blue.jpg'],
+  { name: 'Christmas Soy Wax Tin Candles – Santa, Snowman & Tree Print', code: 'HSE-02', stock: 60, kg: 0.4, price: 500, mat: 'wax', cats: ['santa', 'snowman', 'trees', 'decoration', 'giftsets'], note: 'Cute tiny tin candles · 4 designs · from ₹92 each', img: 'img/tin-candles-warm.jpg', gallery: ['img/tin-candles-warm.jpg', 'img/tin-candles-top.jpg', 'img/tin-candles-lit.jpg', 'img/tin-candles-blue.jpg'],
     vkind: 'size', vlabel: 'Pack',
     variants: [
       { name: 'Pack of 4', price: 500, kg: 0.4, units: 4, img: 'img/tin-candles-warm.jpg' },
       { name: 'Pack of 8 · save ₹150', price: 850, kg: 0.8, units: 8, img: 'img/tin-candles-top.jpg' },
       { name: 'Pack of 12 · save ₹400', price: 1100, kg: 1.2, units: 12, img: 'img/tin-candles-lit.jpg' }
     ] },
-  { name: 'Starlight Reindeer Christmas Tree Lamp – Nordic LED Table Décor', stock: 6, kg: 0.5, price: 480, was: 600, mat: 'lights', cats: ['trees', 'decoration'], note: 'Warm glow · star cut-outs · 2 sizes', starlight: true, img: 'img/starlight-tree-lamp-bedside.jpg', gallery: ['img/starlight-tree-lamp-bedside.jpg', 'img/starlight-tree-lamp-console.jpg', 'img/starlight-tree-lamp-living.jpg', 'img/starlight-tree-lamp-fireplace.jpg'],
+  { name: 'Starlight Reindeer Christmas Tree Lamp – Nordic LED Table Décor', code: 'HSE-01', stock: 6, kg: 0.5, price: 480, was: 600, mat: 'lights', cats: ['trees', 'decoration'], note: 'Warm glow · star cut-outs · 2 sizes', starlight: true, img: 'img/starlight-tree-lamp-bedside.jpg', gallery: ['img/starlight-tree-lamp-bedside.jpg', 'img/starlight-tree-lamp-console.jpg', 'img/starlight-tree-lamp-living.jpg', 'img/starlight-tree-lamp-fireplace.jpg'],
     vkind: 'size', vlabel: 'Size',
     variants: [
       { name: '15.5 cm', price: 480, was: 600, stock: 3, kg: 0.5, img: 'img/starlight-tree-lamp-bedside.jpg' },
       { name: '25 cm', price: 780, was: 950, stock: 3, kg: 1.0, img: 'img/starlight-tree-lamp-fireplace.jpg' }
     ] },
-  { name: 'Christmas Season LED Lantern', stock: 12, kg: 0.35, size: '6.5 inch', price: 280, mat: 'lights', cats: ['decoration', 'trees'], note: 'Battery operated warm glow · perfect for room décor', img: 'img/lantern-pair.jpg', gallery: ['img/lantern-pair.jpg', 'img/lantern-white.jpg', 'img/lantern-red.jpg'],
+  { name: 'Christmas Season LED Lantern', code: 'RTG-03', stock: 12, kg: 0.35, size: '6.5 inch', price: 280, mat: 'lights', cats: ['decoration', 'trees'], note: 'Battery operated warm glow · perfect for room décor', img: 'img/lantern-pair.jpg', gallery: ['img/lantern-pair.jpg', 'img/lantern-white.jpg', 'img/lantern-red.jpg'],
     vkind: 'size', vlabel: 'Colour',
     variants: [
       { name: 'Snow White', price: 280, kg: 0.35, img: 'img/lantern-white.jpg' },
       { name: 'Classic Red', price: 280, kg: 0.35, img: 'img/lantern-red.jpg' },
       { name: 'Set of 2 (White + Red)', price: 500, kg: 0.7, units: 2, img: 'img/lantern-pair.jpg' }
     ] },
-  { name: "Rotating Rose Teddy Bear Jewelry Box – Valentine's Day Gift for Her", slug: 'rotating-rose-teddy-bear-jewelry-box-valentine-gift', stock: 6, kg: 0.8, price: 1150, mat: 'gift', cats: ['giftsets', 'decoration'], note: 'Preserved rose under a rotating clear dome · doubles as a ring & jewellery box', img: 'img/rotating-rose-teddy-bear-jewelry-box-red.jpg', gallery: ['img/rotating-rose-teddy-bear-jewelry-box-red.jpg', 'img/rotating-rose-teddy-bear-preserved-rose-red.jpg', 'img/rotating-rose-teddy-bear-valentine-gift-scene.jpg', 'img/rotating-rose-teddy-bear-jewelry-box-purple.jpg'],
+  { name: "Rotating Rose Teddy Bear Jewelry Box – Valentine's Day Gift for Her", code: 'VAL-01', slug: 'rotating-rose-teddy-bear-jewelry-box-valentine-gift', stock: 6, kg: 0.8, price: 1150, mat: 'gift', cats: ['giftsets', 'decoration'], note: 'Preserved rose under a rotating clear dome · doubles as a ring & jewellery box', img: 'img/rotating-rose-teddy-bear-jewelry-box-red.jpg', gallery: ['img/rotating-rose-teddy-bear-jewelry-box-red.jpg', 'img/rotating-rose-teddy-bear-preserved-rose-red.jpg', 'img/rotating-rose-teddy-bear-valentine-gift-scene.jpg', 'img/rotating-rose-teddy-bear-jewelry-box-purple.jpg'],
     vkind: 'size', vlabel: 'Colour',
     variants: [
       { name: 'Red', price: 1150, stock: 3, kg: 0.8, img: 'img/rotating-rose-teddy-bear-jewelry-box-red.jpg' },
       { name: 'Purple', price: 1150, stock: 3, kg: 0.8, img: 'img/rotating-rose-teddy-bear-jewelry-box-purple.jpg' }
     ] },
-  { name: 'Gnome Sitters, Pack of 3', stock: 4, kg: 0.4, price: 450, mat: 'fabric', cats: ['gnomes', 'decoration'], img: 'img/gnome-sitters-pack-of-3.jpg' }
+  { name: 'Gnome Sitters, Pack of 3', code: 'FIG-07', stock: 4, kg: 0.4, price: 450, mat: 'fabric', cats: ['gnomes', 'decoration'], img: 'img/gnome-sitters-pack-of-3.jpg' }
 ].map((p, i) => ({ id: 'p' + i, slug: p.name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), ...p }));
 /* Black Friday sitewide sale: every product without its own offer gets 5–10% off until SALE.until.
    The % is fixed per product (same for every visitor) and prices round to the nearest ₹5. */
@@ -2643,7 +2644,7 @@ const card = p => `<article id="${p.slug}" class="card${p.variants ? ' has-var' 
     <button class="cclose" type="button" data-cclose aria-label="Show less">&times;</button>
     <button class="heart" type="button" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="Save ${p.name}">${heartSvg}</button>
   </div>
-  <div class="info"><h3>${p.name}${p.size ? ` <span class="size">${p.size}</span>` : ''}</h3><p class="cats">${p.cats.map(c => COLLABEL[c]).join(' · ')}</p>${p.note ? `<p class="pnote">${p.note}</p>` : ''}
+  <div class="info"><h3>${p.name}${p.size ? ` <span class="size">${p.size}</span>` : ''}</h3>${p.code ? `<p class="pcode">Code: <b>${p.code}</b></p>` : ''}<p class="cats">${p.cats.map(c => COLLABEL[c]).join(' · ')}</p>${p.note ? `<p class="pnote">${p.note}</p>` : ''}
     ${p.variants ? (p.vkind === 'size'
       ? `<div class="swatches" role="group" aria-label="${p.vlabel || 'Size'}"><small>${p.vlabel || 'Size'}</small>${p.variants.map((v, i) => `<button class="szbtn" type="button" data-sw="${p.id}" data-i="${i}" aria-pressed="${(selVar[p.id] || 0) === i}"${v.stock === 0 ? ' disabled' : ''}>${v.name}${new Set(p.variants.map(x => x.price || p.price)).size > 1 ? ' · ' + money(v.price || p.price) : ''}${v.stock == null ? '' : v.stock <= 0 ? ' · sold out' : ` · <em class="vleft">${v.stock} left</em>`}</button>`).join('')}</div>`
       : `<div class="swatches" role="group" aria-label="Colour"><small data-vname="${p.id}">${p.variants[selVar[p.id] || 0].name}</small>${p.variants.map((v, i) => `<button class="sw" type="button" style="--sw:${v.color}" data-sw="${p.id}" data-i="${i}" aria-pressed="${(selVar[p.id] || 0) === i}" aria-label="${v.name}"></button>`).join('')}</div>`) : ''}
@@ -2709,7 +2710,7 @@ $('#grid').addEventListener('click', e => {
 /* ---------- cart ---------- */
 const lines = () => Object.keys(cart).map(k => {
   const p = byId[pidOf(k)], vi = k.includes('~') ? +k.split('~')[1] : -1, v = p.variants && p.variants[vi];
-  return { k, p, q: cart[k], v, price: (v && v.price) || p.price, was: (v && v.was) || p.was || 0, kg: (v && v.kg) || p.kg || 0, label: p.name + (v ? ` (${v.name})` : '') + (p.size ? `, ${p.size}` : ''), img: (v && v.img) || p.img };
+  return { k, p, q: cart[k], v, price: (v && v.price) || p.price, was: (v && v.was) || p.was || 0, kg: (v && v.kg) || p.kg || 0, label: (p.code ? `[${p.code}] ` : '') + p.name + (v ? ` (${v.name})` : '') + (p.size ? `, ${p.size}` : ''), img: (v && v.img) || p.img };
 });
 const STATES = ['Maharashtra', 'Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
 const rateFor = st => st === CONFIG.shipHome ? CONFIG.shipHomeRate : CONFIG.shipOtherRate;
