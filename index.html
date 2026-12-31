@@ -9,6 +9,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://toouniq.in/">
 <meta name="theme-color" content="#3f2440">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Toouniq – Unique Gifts &amp; Décor">
 <meta property="og:title" content="Toouniq – Unique Gifts &amp; Décor, delivered across India">
@@ -3073,7 +3074,7 @@ function deadlineCopy() {
   if (now < DL_HOME) { const n = days(DL_HOME); return { bar: `Maharashtra: ${n <= 1 ? 'last day' : n + ' days left'} to order for Christmas delivery`, label: `Maharashtra: order by ${dShort(DL_HOME)} for Christmas delivery`, t: DL_HOME }; }
   if (now < target0) return { bar: 'Visit our Sangli store for last-minute Christmas gifts', label: 'Days until Christmas', t: target0 };
   const md = (d => (d.getMonth() + 1) * 100 + d.getDate())(new Date());
-  const bar = md >= 1226 || md <= 115 ? 'Happy New Year! Gifts ship across India in 1–2 working days' : md <= 214 ? 'Valentine gifts are here · ships across India in 1–2 days' : 'Unique gifts & décor · ships across India in 1–2 working days';
+  const bar = md >= 1226 || md <= 115 ? 'Happy New Year! Gifts ship across India in 1–2 working days' : md <= 207 ? '💝 Valentine\'s Day: order by 7 Feb for delivery before 14 Feb' : md <= 214 ? '💝 Valentine\'s week: order today · Maharashtra delivery in 2–4 days' : 'Unique gifts & décor · ships across India in 1–2 working days';
   return { bar, label: 'Ships across India in 1–2 working days', t: 0 };
 }
 { const c = deadlineCopy(); $('#xbTxt').textContent = c.bar; $('#cdLabel').textContent = c.label; $('#count').hidden = !c.t; }

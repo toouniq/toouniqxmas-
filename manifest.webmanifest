@@ -1,0 +1,43 @@
+{
+ "name": "Toouniq – Unique Gifts & Décor",
+ "short_name": "Toouniq",
+ "description": "Unique gifts, mugs, toys and décor, delivered across India.",
+ "start_url": "/?source=app",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#faf6f2",
+ "theme_color": "#3f2440",
+ "lang": "en-IN",
+ "icons": [
+  {
+   "src": "/img/app-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/img/app-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/img/app-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Valentine gifts",
+   "url": "/valentine-gifts/"
+  },
+  {
+   "name": "Mugs & cups",
+   "url": "/mugs-cups/"
+  },
+  {
+   "name": "Return gifts",
+   "url": "/return-gifts/"
+  }
+ ]
+}
